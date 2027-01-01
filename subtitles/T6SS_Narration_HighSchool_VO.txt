@@ -1,0 +1,109 @@
+================================================================================
+T6SS MOVIE VOICE-OVER SCRIPT — TEENAGER / HIGH-SCHOOL EDITION
+================================================================================
+Target Audience : High-school / teenage viewers (calm, clear storytelling)
+Runtime         : 04:16.7 (7,700 frames @ 30 fps) — Full variant (1..7700)
+Matched SRT     : T6SS_Narration_HighSchool.srt (1:1 text parity)
+Word Count      : 394 words (Calm documentary pace; ~56s total visual pauses)
+
+TTS PRONUNCIATION GUIDE
+--------------------------------------------------------------------------------
+- Vibrio cholerae  : VIB-ree-oh KOL-er-ee
+- TssB / TssM      : T-S-S-B / T-S-S-M
+- TssG / TssA      : T-S-S-G / T-S-S-A
+- ClpV             : clip-V
+- TIRF             : turf
+- SIM              : sim
+- 2D-SIM / 3D-SIM  : two-D sim / three-D sim
+- TIRF-SIM         : turf-sim
+
+================================================================================
+ACT-BY-ACT TIME-CODED SCRIPT
+================================================================================
+
+[00:00 - 00:08] Act 1: Vibrio cholerae Exterior
+Meet Vibrio cholerae, about two micrometers long. Inside, it hides two microscopic machines.
+[pause 0.9s]
+
+[00:08 - 00:15] Cutaway Reveal
+Opening the cell reveals a crowded interior. One pole spins a tail-like propeller.
+[pause 0.8s]
+
+[00:15 - 00:26] Act 2: Polar Flagellar Motor
+Slowed way down, protein rings spin smoothly. Sodium ions drive it past 100,000 rpm. Reversing spin steers the cell sharply.
+[pause 1.2s]
+
+[00:26 - 00:36] Act 3A: Molecular Crowding & Drift
+Inside, bulky ribosomes and spare proteins constantly bounce. Thousands of green building blocks drift until needed.
+[pause 1.5s]
+
+[00:37 - 00:47] Act 3B: T6SS Harpoon Overview
+Meet this microscopic harpoon: the Type Six Secretion System. Cells build the weapon inside, fire outward, and recycle parts.
+[pause 1.6s]
+
+[00:48 - 01:02] Act 4: Stepwise Assembly
+Enzyme scissors open a doorway through cell armor. Membrane anchors lock in a baseplate and sharp spike. An orange cap guides growth of tube and green sheath.
+[pause 1.8s]
+
+[01:03 - 01:09] Act 5: Armed & Ready
+Like a cocked spring, it waits to fire.
+[pause 1.9s]
+
+[01:09 - 01:38] Act 6: Contraction & Recycling
+In slow motion, a wave snaps the sheath shut.
+[pause 0.8s]
+Under a millisecond, the spear rockets outward.
+[pause 0.8s]
+Squeezing shifts its shape, exposing docking sites outside.
+[pause 1.5s]
+Red recycling motors latch on and pull the sheath apart. Those subunits return inside to arm another round. Anchors and baseplates soon clear away.
+[pause 1.2s]
+
+[01:39 - 02:04] Act 7 & Act 8: Bridge to Live-Cell Fluorescence
+That crisp view is a 3D computer model.
+[pause 1.6s]
+Real microscopes hide everything except glowing protein tags.
+[pause 0.7s]
+Here five tagged proteins glow: green TssB, red ClpV, orange TssG, magenta TssM, and cyan TssA. TssB shines brightest because cells hold about 25,000 copies.
+[pause 1.1s]
+
+[02:04 - 02:21] Act 9 & Act 10A: Diffraction Limit & 3D Model Reference
+First, light blurs tiny tags into soft clouds. Six panels separate all five channels.
+[pause 0.7s]
+Top left switches to our depth-shaded 3D model. Closer parts look bright; deeper ones fade dark.
+[pause 1.1s]
+
+[02:22 - 02:45] Act 10B & Act 10C: Real Camera Snapshots (Short vs Longer Exposure)
+Now a real camera snaps short noisy exposures. Bright sheaths stand out, while rare spots vanish.
+[pause 3.4s]
+Longer exposures gather far more light into view. Faint spots appear, though moving molecules and haze blur.
+[pause 2.8s]
+
+[02:47 - 03:00] Act 10D & Act 10E: TIRF Surface Lighting
+TIRF lights up only about 100 nanometers above glass. Deep background drops away.
+[pause 0.8s]
+With half-second exposures, bottom-anchored machines pop cleanly.
+[pause 2.5s]
+
+[03:02 - 03:20] Act 11A & Act 11B: Spinning-Disk Confocal & 3D Deconvolution
+Spinning-disk confocal uses pinholes to slice the cell middle. Out-of-focus haze vanishes, showing a crisp membrane ring.
+[pause 1.1s]
+Next, 3D deconvolution mathematically pulls blurred light back sharp.
+[pause 4.9s]
+
+[03:22 - 03:45] Act 12A & Act 12B: Striped Illumination & 2D-SIM
+To push past diffraction, SIM projects fine striped light. Overlapping patterns shift hidden detail into view.
+[pause 1.1s]
+2D-SIM doubles sharpness down to about 100 nanometers. Fast motion adds faint ripples, and cell heights still overlap.
+[pause 5.2s]
+
+[03:47 - 04:01] Act 12C & Act 12D: 3D-SIM Depth Slicing & Z-Stack
+3D-SIM cuts a clean slice right through the center.
+[pause 3.1s]
+Stacking nine sharp slices captures the full 3D cell, at a slower frame rate.
+[pause 0.5s]
+
+[04:02 - 04:16] Act 13A & Act 13B: TIRF-SIM Finale
+Finally, TIRF-SIM blends surface lighting with striped super-resolution. Features sharpen below 100 nanometers.
+[pause 0.8s]
+Together, 3D modeling and microscopy bridge atoms to living cells.

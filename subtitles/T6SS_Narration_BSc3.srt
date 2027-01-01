@@ -1,0 +1,248 @@
+1
+00:00:00,500 --> 00:00:04,000
+Vibrio cholerae is a curved
+Gram-negative rod.
+
+2
+00:00:04,300 --> 00:00:07,500
+Its envelope houses two
+trans-envelope nanomachines.
+
+3
+00:00:08,100 --> 00:00:11,700
+Sectioning exposes outer membrane,
+peptidoglycan, and inner membrane.
+
+4
+00:00:11,800 --> 00:00:14,500
+A sheathed flagellum
+anchors one pole.
+
+5
+00:00:15,100 --> 00:00:18,600
+Slowed thousands of times,
+sodium-driven stators rotate
+
+6
+00:00:18,800 --> 00:00:22,200
+over a thousand cycles
+per second normally.
+
+7
+00:00:22,400 --> 00:00:25,600
+Clockwise reversal buckles hooks
+in run-reverse-flick turns.
+
+8
+00:00:26,500 --> 00:00:30,700
+Inside, ribosomes and subunits
+undergo constant Brownian diffusion.
+
+9
+00:00:31,000 --> 00:00:35,700
+Cytosolic dimers roam in 3D;
+membrane proteins diffuse laterally.
+
+10
+00:00:37,000 --> 00:00:41,300
+Type VI Secretion Systems
+execute continuous contractile cycles.
+
+11
+00:00:41,800 --> 00:00:46,400
+Each system assembles,
+fires its spear, and recycles.
+
+12
+00:00:47,800 --> 00:00:51,500
+First, a hydrolase clears
+a local peptidoglycan opening.
+
+13
+00:00:52,000 --> 00:00:56,400
+The TssJLM complex bridges membranes,
+docking baseplate and spike.
+
+14
+00:00:56,700 --> 00:01:01,500
+A TssA cap guides
+Hcp tube and TssBC sheath assembly.
+
+15
+00:01:03,200 --> 00:01:07,500
+The extended helical sheath
+stores elastic firing strain.
+
+16
+00:01:09,400 --> 00:01:13,600
+Slowed thousands of times,
+contraction propagates from the baseplate.
+
+17
+00:01:14,300 --> 00:01:18,000
+Under a millisecond,
+compaction drives the needle outward.
+
+18
+00:01:18,700 --> 00:01:23,200
+Sheath shortening roughly halves
+its length, exposing TssC motifs.
+
+19
+00:01:24,600 --> 00:01:29,400
+ClpV hexamers recognize those sites
+and unfold the contracted sheath.
+
+20
+00:01:30,000 --> 00:01:34,200
+ATP-driven remodeling returns
+soluble subunits to the pool.
+
+21
+00:01:34,700 --> 00:01:37,900
+Baseplate and membrane complexes
+subsequently disassemble.
+
+22
+00:01:39,000 --> 00:01:43,200
+Next, we map this geometry
+into calibrated fluorescence.
+
+23
+00:01:44,800 --> 00:01:49,200
+Ambient structure fades, leaving
+five fluorescently tagged proteins.
+
+24
+00:01:49,800 --> 00:01:55,200
+Green TssB, red ClpV, orange TssG,
+magenta TssM, and cyan TssA
+
+25
+00:01:55,500 --> 00:01:58,900
+match cellular abundances
+at equal photon yield.
+
+26
+00:01:59,200 --> 00:02:03,400
+About 25,000 TssB copies
+outshine scarce baseplates and caps.
+
+27
+00:02:04,400 --> 00:02:08,500
+A 3D point-spread function
+introduces optical diffraction blur.
+
+28
+00:02:08,700 --> 00:02:11,600
+Six panels isolate
+each channel cleanly.
+
+29
+00:02:12,300 --> 00:02:16,500
+Top left transitions to our
+depth-cued 3D model.
+
+30
+00:02:16,900 --> 00:02:21,000
+Depth dimming anchors membrane
+orientation relative to glass.
+
+31
+00:02:22,000 --> 00:02:26,500
+Short camera snapshots introduce
+shot noise and motion blur.
+
+32
+00:02:26,900 --> 00:02:31,100
+Abundant sheaths remain clear
+while scarce foci vanish.
+
+33
+00:02:34,500 --> 00:02:39,000
+Longer widefield exposures lift
+dim TssG and TssA spots,
+
+34
+00:02:39,500 --> 00:02:44,000
+though diffusing species blur
+under persistent out-of-focus haze.
+
+35
+00:02:46,800 --> 00:02:51,400
+TIRF excitation decays roughly
+100 nanometers above glass.
+
+36
+00:02:51,800 --> 00:02:54,000
+Deep cellular haze disappears.
+
+37
+00:02:54,800 --> 00:02:59,400
+Longer acquisitions highlight stable
+bottom-anchored membrane assemblies.
+
+38
+00:03:01,900 --> 00:03:06,300
+Spinning-disk confocal uses pinholes
+for mid-plane optical sectioning.
+
+39
+00:03:06,800 --> 00:03:11,000
+Rejecting out-of-focus planes reveals
+a crisp TssM ring.
+
+40
+00:03:12,000 --> 00:03:16,800
+Iterative 3D deconvolution reassigns
+blurred photons, sharpening structure.
+
+41
+00:03:21,700 --> 00:03:26,100
+Structured illumination projects fine
+stripes across multiple phases,
+
+42
+00:03:26,600 --> 00:03:30,800
+shifting fine sample frequencies
+into observable moire fringes.
+
+43
+00:03:31,900 --> 00:03:36,300
+2D-SIM reconstruction doubles lateral
+resolution near 100 nanometers,
+
+44
+00:03:36,900 --> 00:03:41,600
+though rapid diffusion adds
+artifacts across compressed Z depths.
+
+45
+00:03:46,800 --> 00:03:51,300
+3D-SIM adds axial sectioning
+cleanly through cell mid-plane.
+
+46
+00:03:54,400 --> 00:03:58,600
+Combining multi-slice stacks recovers
+full-cell 3D super-resolution,
+
+47
+00:03:58,900 --> 00:04:01,500
+trading acquisition speed
+for depth.
+
+48
+00:04:02,000 --> 00:04:06,600
+Finally, TIRF-SIM pairs evanescent
+excitation with structured stripes,
+
+49
+00:04:06,900 --> 00:04:09,300
+reaching sub-100-nanometer
+lateral resolution.
+
+50
+00:04:10,100 --> 00:04:15,600
+This bridges atomic structural
+models to quantitative cell imaging.

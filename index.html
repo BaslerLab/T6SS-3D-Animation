@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>T6SS-3D-Animation (v5.0): Quantitative 3D Molecular Modeling &amp; Virtual Live-Cell Microscopy of the Type 6 Secretion System</title>
+  <meta name="description" content="Quantitative 3D Molecular Modeling &amp; Virtual Live-Cell Microscopy of the Type 6 Secretion System — Full, Short &amp; New Year 2027 animations" />
+  <meta name="keywords" content="t6ss, type-6-secretion-system, vibrio-cholerae, structural-biology, cryo-em, alphafold, blender, fluorescence-microscopy, structured-illumination-microscopy, confocal-microscopy, biophysics, 3d-modeling, slurm, hpc" />
+  <style>
+    :root {
+      --bg: #0b111b;
+      --surface: #111927;
+      --surface-2: #172133;
+      --border: #25344d;
+      --text: #e6edf7;
+      --muted: #93a6c2;
+      --accent: #38bdf8;
+      --teal: #2dd4bf;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      font-size: 14.5px;
+      line-height: 1.62;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: #1a2538;
+      color: #cfe8ff;
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid #263650;
+      font-size: 12.5px;
+    }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 36px 24px 64px; }
+    .hero {
+      background: linear-gradient(135deg, #101b2d 0%, #0d1624 58%, #122431 100%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 32px;
+      margin-bottom: 26px;
+    }
+    h1 { margin: 0 0 10px; font-size: 27px; color: #f4f8ff; line-height: 1.25; }
+    .sub { color: var(--muted); margin: 0 0 20px; font-size: 15px; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card h2 { margin: 0 0 8px; font-size: 18px; color: #f0f6ff; }
+    .card p { margin: 0 0 14px; color: var(--muted); font-size: 13.5px; }
+    .btn {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid var(--accent);
+      color: #e4f5ff;
+      padding: 8px 14px;
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 13px;
+      text-align: center;
+    }
+    .btn:hover { background: rgba(56, 189, 248, 0.24); text-decoration: none; }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 22px;
+    }
+    .panel h2 { margin: 0 0 12px; font-size: 18px; color: #f0f6ff; }
+    .preview-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .preview-row img {
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .tag-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--teal);
+    }
+    .tag-pill.current {
+      background: rgba(45, 212, 191, 0.16);
+      border-color: var(--teal);
+      color: #d5fff9;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <h1>T6SS-3D-Animation <code>v5.0</code>: Quantitative 3D Molecular Modeling &amp; Virtual Live-Cell Microscopy of the Type 6 Secretion System</h1>
+      <p class="sub">
+        Metric (<code>1 BU = 1 nm</code>) Blender 5.3 structural biophysics monorepo powering <strong>three animations</strong> &mdash; <strong>Full</strong> (<code>1..7700</code>), <strong>Short</strong> (<code>765..7700</code>, flagellum-free), and <strong>New Year 2027</strong> (<code>1..750</code>, fireworks celebration + SFX + GIF) &mdash; with 7 quality presets (incl. <code>EEVEE_Cinema</code> dual-GPU Vulkan pinning &amp; <code>RTHigh</code> Cycles), pure-NumPy 5-channel microscopy, and <strong>sciCORE HPC SLURM</strong> templates.
+      </p>
+      <div class="tag-list">
+        <a class="tag-pill" href="Development_History.html#m-v01">v0.1 E. coli MCP</a>
+        <a class="tag-pill" href="Development_History.html#m-v02">v0.2 Metric &amp; Vibrio</a>
+        <a class="tag-pill" href="Development_History.html#m-v03">v0.3 Headless WSL2</a>
+        <a class="tag-pill" href="Development_History.html#m-v04">v0.4 PDB &amp; Motor v2</a>
+        <a class="tag-pill" href="Development_History.html#m-v05">v0.5 6-Start &amp; MANIFOLD</a>
+        <a class="tag-pill" href="Development_History.html#m-v06">v0.6 Full 3D Slice</a>
+        <a class="tag-pill" href="Development_History.html#m-v07">v0.7 2x2 Quad</a>
+        <a class="tag-pill" href="Development_History.html#m-v08">v0.8 Conservation</a>
+        <a class="tag-pill" href="Development_History.html#m-v09">v0.9 Slow-Mo</a>
+        <a class="tag-pill" href="Development_History.html#m-v10">v1.0 OMX SIM</a>
+        <a class="tag-pill" href="Development_History.html#m-v11">v1.1 1 Hz Walks</a>
+        <a class="tag-pill" href="Development_History.html#m-v40">v4.0 NumPy 5-Ch</a>
+        <a class="tag-pill" href="Development_History.html#m-v41">v4.1 Dual-Engine</a>
+        <a class="tag-pill" href="Development_History.html#m-v42">v4.2 TIRF-SIM &amp; 4K</a>
+        <a class="tag-pill" href="Development_History.html#m-v43">v4.3 EEVEE_HQ &amp; DOF</a>
+        <a class="tag-pill" href="Development_History.html#m-v44">v4.4 3D Tile 0 &amp; VO</a>
+        <a class="tag-pill" href="Development_History.html#m-v45">v4.5 AGENTS.md &amp; Hygiene</a>
+        <a class="tag-pill current" href="Development_History.html#m-v50">v5.0 Monorepo, Cinema, NY2027 &amp; HPC</a>
+      </div>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <div>
+          <h2>Full Animation (<code>--variant full</code>)</h2>
+          <p><code>7,700</code> frames (<code>4m 16.7s</code>) featuring the 28-part / 13-stator polar flagellar motor, 47 T6SS sites, uniform <code>5.5 nm</code> PG, 8 rotating 3D PiPs, and 5-channel WF / TIRF / Confocal+RL / OMX SIM / TIRF-SIM.</p>
+        </div>
+        <a class="btn" href="animations/full/README.md">Open Full README</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <h2>Short Animation (<code>--variant short</code>)</h2>
+          <p><code>6,936</code> frames (<code>765..7700</code>, <code>3m 51.2s</code>) removing the polar flagellum and pole opening via zero-rebake patch, sharing 100% of <code>scripts/</code> and <code>data/</code> aligned with Full from <code>f = 925..7700</code>.</p>
+        </div>
+        <a class="btn" href="animations/short/README.md">Open Short README</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <h2>New Year 2027 Fireworks</h2>
+          <p>Standalone <code>6.4 MB</code> cache-free <code>.blend</code> (<code>750</code> frames, <code>25.0s</code>): 10 dorsal T6SS assemblies firing two waves with <code>v2</code> color-matched sheath flashes, <code>+1.0s</code> willow cascade, realistic SFX &amp; 400p GIF.</p>
+        </div>
+        <a class="btn" href="animations/newyear_2027/README.md">Open New Year 2027 README</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <h2>Rendering Guide (7 Presets + Dual-GPU)</h2>
+          <p>Complete reference for <code>EEVEE</code>, <code>EEVEE_HQ</code>, <code>EEVEE_Cinema</code>, <code>EEVEE_CinemaUltra</code>, <code>RTLow</code>, <code>RTMed</code> &amp; <code>RTHigh</code>, Blender 5.3 Vulkan multi-GPU pinning, surgical <code>--frames</code> re-renders, and WSL2 rules.</p>
+        </div>
+        <a class="btn" href="docs/RENDERING_GUIDE.md">Open RENDERING_GUIDE.md</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <h2>sciCORE HPC SLURM Guide</h2>
+          <p>Ready-to-submit <code>16&times; RTX 4090</code> array templates cutting 4K <code>RTHigh</code> from <code>~12 h</code> to <code>~1 h 25 m</code> + <code>~15 m</code> finalize, with <code>--mem=64G</code> OOM lessons, QoS notes, and resume safety.</p>
+        </div>
+        <a class="btn" href="hpc/README.md">Open hpc/README.md</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <h2>Development Chronicle (<code>v0.1 &rarr; v5.0</code>)</h2>
+          <p>Interactive timeline across 18 development milestones covering structural biology audits, optical physics breakthroughs, look-dev comparisons, and curated figures.</p>
+        </div>
+        <a class="btn" href="Development_History.html">Open Development History</a>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2><code>v5.0</code> Showcase: Short Preview, <code>EEVEE_Cinema</code>, Uniform PG &amp; New Year 2027</h2>
+      <div class="preview-row">
+        <a href="animations/short/README.md"><img src="animations/short/preview_t6ss_short_480p.gif" alt="T6SS-3D-Animation T6SS Short 27-frame 480p animated preview GIF" /></a>
+        <a href="Development_History.html#m-v50"><img src="docs/images/v50_fig22_eevee_cinema_portal_f1590.png" alt="v5.0 EEVEE_Cinema TssJLM portal with uniform PG and DOF bokeh at f=1590" /></a>
+        <a href="Development_History.html#m-v50"><img src="docs/images/v50_fig23_eevee_cinema_contraction_f2350.png" alt="v5.0 EEVEE_Cinema sheath contraction and ClpV6 unfolding at f=2350" /></a>
+        <a href="Development_History.html#m-v50"><img src="docs/images/v50_fig24_newyear_2027_firing_v2_f346.png" alt="v5.0 New Year 2027 Wave 2 v2 sheath flashes at f=346" /></a>
+        <a href="Development_History.html#m-v50"><img src="animations/newyear_2027/preview_2027_400p.gif" alt="v5.0 New Year 2027 15-frame chronological animated preview GIF" /></a>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Additional Resources</h2>
+      <div class="preview-row">
+        <a class="btn" href="T6SS_Technical_Report.html">Technical Report (HTML)</a>
+        <a class="btn" href="docs/TECHNICAL_REPORT.md">Technical Report (MD)</a>
+        <a class="btn" href="docs/DEVELOPMENT_HISTORY.md">Development History (MD)</a>
+        <a class="btn" href="README.md">Repository README.md</a>
+        <a class="btn" href="https://github.com/BaslerLab/T6SS-3D-Animation" target="_blank" rel="noopener">GitHub Repository</a>
+        <a class="btn" href="AGENTS.md">AGENTS.md</a>
+      </div>
+    </div>
+
+    <footer style="margin-top:32px;padding:18px 16px 8px;border-top:1px solid #25344d;text-align:center;color:#93a6c2;font-size:12.5px;line-height:1.6;">
+      <div>Developed with Google Antigravity by Marek Basler &mdash; <a href="https://www.biozentrum.unibas.ch/basler" target="_blank" rel="noopener">Biozentrum, University of Basel</a></div>
+      <div>Code &amp; documentation licensed under the <a href="LICENSE">MIT License</a>.</div>
+    </footer>
+  </div>
+</body>
+</html>

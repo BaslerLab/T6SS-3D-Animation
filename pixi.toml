@@ -1,0 +1,25 @@
+[workspace]
+name = "t6ss-3d-animation"
+version = "5.0.0"
+description = "T6SS-3D-Animation: Quantitative 3D Molecular Modeling & Virtual Live-Cell Microscopy of the Type 6 Secretion System (Full, Short, and New Year 2027)"
+channels = ["conda-forge"]
+platforms = ["linux-64"]
+
+[dependencies]
+python = "3.13.*"
+numpy = "*"
+
+[pypi-dependencies]
+bpy = "==5.3.0"
+
+[tasks]
+download-pdb = "python data/download_pdb_structures.py"
+build-templates = "python scripts/inspect_and_build_pdb_meshes.py"
+build-scene = "python scripts/build_vibrio_scene.py"
+build-short = "python animations/short/patch_short_no_flagellum.py"
+build-newyear = "python animations/newyear_2027/build_newyear_2027.py"
+generate-newyear-audio = "python animations/newyear_2027/generate_newyear_audio.py"
+verify-scene = "python scripts/verify_vibrio_offline.py"
+verify-video = "python scripts/verify_mp4.py"
+selftest-physics = "bash -lc 'python scripts/simulate_fluor_physics.py --selftest && python scripts/simulate_tirf.py --selftest && python scripts/simulate_confocal.py --selftest && python scripts/reconstruct_sim.py --self-test'"
+all = { depends-on = ["download-pdb", "build-templates", "build-scene", "verify-scene"] }

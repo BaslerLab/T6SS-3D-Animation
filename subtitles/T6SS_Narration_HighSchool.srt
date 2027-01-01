@@ -1,0 +1,245 @@
+1
+00:00:00,500 --> 00:00:03,900
+Meet Vibrio cholerae,
+about two micrometers long.
+
+2
+00:00:04,300 --> 00:00:07,400
+Inside, it hides
+two microscopic machines.
+
+3
+00:00:08,100 --> 00:00:11,300
+Opening the cell reveals
+a crowded interior.
+
+4
+00:00:11,500 --> 00:00:14,400
+One pole spins
+a tail-like propeller.
+
+5
+00:00:15,100 --> 00:00:18,400
+Slowed way down,
+protein rings spin smoothly.
+
+6
+00:00:18,700 --> 00:00:22,100
+Sodium ions drive it
+past 100,000 rpm.
+
+7
+00:00:22,400 --> 00:00:25,300
+Reversing spin steers
+the cell sharply.
+
+8
+00:00:26,500 --> 00:00:30,500
+Inside, bulky ribosomes
+and spare proteins constantly bounce.
+
+9
+00:00:31,000 --> 00:00:35,400
+Thousands of green building blocks
+drift until needed.
+
+10
+00:00:36,900 --> 00:00:41,100
+Meet this microscopic harpoon:
+the Type Six Secretion System.
+
+11
+00:00:41,600 --> 00:00:46,200
+Cells build the weapon inside,
+fire outward, and recycle parts.
+
+12
+00:00:47,800 --> 00:00:51,500
+Enzyme scissors open
+a doorway through cell armor.
+
+13
+00:00:52,000 --> 00:00:56,200
+Membrane anchors lock in
+a baseplate and sharp spike.
+
+14
+00:00:56,800 --> 00:01:01,400
+An orange cap guides growth
+of tube and green sheath.
+
+15
+00:01:03,200 --> 00:01:07,500
+Like a cocked spring,
+it waits to fire.
+
+16
+00:01:09,400 --> 00:01:13,500
+In slow motion, a wave
+snaps the sheath shut.
+
+17
+00:01:14,300 --> 00:01:17,900
+Under a millisecond,
+the spear rockets outward.
+
+18
+00:01:18,700 --> 00:01:23,100
+Squeezing shifts its shape,
+exposing docking sites outside.
+
+19
+00:01:24,600 --> 00:01:29,200
+Red recycling motors latch on
+and pull the sheath apart.
+
+20
+00:01:30,000 --> 00:01:34,100
+Those subunits return inside
+to arm another round.
+
+21
+00:01:34,600 --> 00:01:37,800
+Anchors and baseplates
+soon clear away.
+
+22
+00:01:39,000 --> 00:01:43,200
+That crisp view is
+a 3D computer model.
+
+23
+00:01:44,800 --> 00:01:49,100
+Real microscopes hide everything
+except glowing protein tags.
+
+24
+00:01:49,800 --> 00:01:55,200
+Here five tagged proteins glow:
+green TssB, red ClpV, orange TssG,
+
+25
+00:01:55,500 --> 00:01:58,500
+magenta TssM, and cyan TssA.
+
+26
+00:01:58,900 --> 00:02:03,300
+TssB shines brightest because
+cells hold about 25,000 copies.
+
+27
+00:02:04,400 --> 00:02:08,500
+First, light blurs tiny tags
+into soft clouds.
+
+28
+00:02:08,800 --> 00:02:11,600
+Six panels separate
+all five channels.
+
+29
+00:02:12,300 --> 00:02:16,500
+Top left switches to our
+depth-shaded 3D model.
+
+30
+00:02:16,900 --> 00:02:20,900
+Closer parts look bright;
+deeper ones fade dark.
+
+31
+00:02:22,000 --> 00:02:26,400
+Now a real camera snaps
+short noisy exposures.
+
+32
+00:02:26,900 --> 00:02:31,100
+Bright sheaths stand out,
+while rare spots vanish.
+
+33
+00:02:34,500 --> 00:02:39,000
+Longer exposures gather far
+more light into view.
+
+34
+00:02:39,500 --> 00:02:44,000
+Faint spots appear, though
+moving molecules and haze blur.
+
+35
+00:02:46,800 --> 00:02:51,400
+TIRF lights up only
+about 100 nanometers above glass.
+
+36
+00:02:51,800 --> 00:02:54,000
+Deep background drops away.
+
+37
+00:02:54,800 --> 00:02:59,400
+With half-second exposures,
+bottom-anchored machines pop cleanly.
+
+38
+00:03:01,900 --> 00:03:06,300
+Spinning-disk confocal uses pinholes
+to slice the cell middle.
+
+39
+00:03:06,800 --> 00:03:10,900
+Out-of-focus haze vanishes,
+showing a crisp membrane ring.
+
+40
+00:03:12,000 --> 00:03:16,800
+Next, 3D deconvolution mathematically
+pulls blurred light back sharp.
+
+41
+00:03:21,700 --> 00:03:26,100
+To push past diffraction,
+SIM projects fine striped light.
+
+42
+00:03:26,600 --> 00:03:30,800
+Overlapping patterns shift
+hidden detail into view.
+
+43
+00:03:31,900 --> 00:03:36,300
+2D-SIM doubles sharpness down
+to about 100 nanometers.
+
+44
+00:03:36,900 --> 00:03:41,600
+Fast motion adds faint ripples,
+and cell heights still overlap.
+
+45
+00:03:46,800 --> 00:03:51,300
+3D-SIM cuts a clean slice
+right through the center.
+
+46
+00:03:54,400 --> 00:03:58,600
+Stacking nine sharp slices
+captures the full 3D cell,
+
+47
+00:03:58,900 --> 00:04:01,500
+at a slower frame rate.
+
+48
+00:04:02,000 --> 00:04:06,600
+Finally, TIRF-SIM blends surface lighting
+with striped super-resolution.
+
+49
+00:04:06,900 --> 00:04:09,300
+Features sharpen below 100 nanometers.
+
+50
+00:04:10,100 --> 00:04:15,600
+Together, 3D modeling and microscopy
+bridge atoms to living cells.

@@ -1,0 +1,23 @@
+{
+  "source": "Lin L, Lezan E, Schmidt A, Basler M (2019) Abundance of bacterial Type VI secretion system components measured by targeted proteomics. Nature Communications 10:2584 (PMC6565705, DOI: 10.1038/s41467-019-10466-9, Supplementary Data 1: 41467_2019_10466_MOESM3_ESM.xlsx)",
+  "vibrio_cholerae_2740_80": {
+    "TssB":  {"uniprot": "Q9KN58", "locus": "VCA0107", "copies_per_cell": 25318.4, "sd_peptides": 422.4, "peptides": [25019.7, 25617.1], "complex_stoichiometry": "1 per TssBC heterodimer"},
+    "TssC":  {"uniprot": "Q9KN57", "locus": "VCA0108", "copies_per_cell": 15408.0, "sd_peptides": 4219.8, "peptides": [18391.9, 12424.2], "complex_stoichiometry": "1 per TssBC heterodimer"},
+    "ClpV":  {"uniprot": "Q9KN49", "locus": "VCA0116", "copies_per_cell": 3164.1, "sd_peptides": 161.7, "peptides": [3049.8, 3278.5], "complex_stoichiometry": "6 per ClpV hexamer (~527 hexamers)"},
+    "TssM":  {"uniprot": "Q9KN45", "locus": "VCA0120", "copies_per_cell": 1905.4, "sd_peptides": 380.2, "peptides": [2174.2, 1636.5], "complex_stoichiometry": "10 per TssJLM membrane complex"},
+    "TssL":  {"uniprot": "Q9KN50", "locus": "VCA0115", "copies_per_cell": 1191.8, "sd_peptides": 12.9, "peptides": [1200.9, 1182.7], "complex_stoichiometry": "10 per TssJLM membrane complex"},
+    "TssJ":  {"uniprot": "Q9KN52", "locus": "VCA0113", "copies_per_cell": 1567.5, "sd_peptides": null, "peptides": [1567.5], "complex_stoichiometry": "15 per TssJLM membrane complex"},
+    "TssG":  {"uniprot": "Q9KN54", "locus": "VCA0111", "copies_per_cell": 153.5, "sd_peptides": 3.9, "peptides": [156.2, 150.7], "complex_stoichiometry": "6 per baseplate (1 per wedge)"},
+    "TssA":  {"uniprot": "Q9KN46", "locus": "VCA0119", "copies_per_cell": 455.3, "sd_peptides": 475.3, "peptides": [791.4, 119.1], "complex_stoichiometry": "12 per distal cap dodecamer"},
+    "TssF":  {"uniprot": "Q9KN55", "locus": "VCA0110", "copies_per_cell": 607.4, "sd_peptides": 100.3, "peptides": [536.5, 678.3], "complex_stoichiometry": "12 per baseplate (2 per wedge)"},
+    "TssE":  {"uniprot": "Q9KN56", "locus": "VCA0109", "copies_per_cell": 174.9, "sd_peptides": 66.8, "peptides": [222.1, 127.7], "complex_stoichiometry": "6 per baseplate (1 per wedge)"},
+    "TssK":  {"uniprot": "Q9KN51", "locus": "VCA0114", "copies_per_cell": 2716.6, "sd_peptides": null, "peptides": [2716.6], "complex_stoichiometry": "18 per baseplate (6 per wedge)"},
+    "Hcp":   {"uniprot": "H9L4Q3", "locus": "VCA0017", "copies_per_cell": 32886.3, "sd_peptides": 12934.2, "peptides": [42032.2, 23740.5], "complex_stoichiometry": "6 per Hcp hexamer ring"},
+    "VgrG2": {"uniprot": "Q9KNE7", "locus": "VCA0018", "copies_per_cell": 509.3, "sd_peptides": 128.3, "peptides": [418.6, 600.1], "complex_stoichiometry": "3 per VgrG trimer"},
+    "VgrG3": {"uniprot": "Q9KN42", "locus": "VCA0123", "copies_per_cell": 565.8, "sd_peptides": 177.6, "peptides": [691.4, 440.2], "complex_stoichiometry": "3 per VgrG trimer"},
+    "PAAR":  {"uniprot": "Q9KN60", "locus": "VCA0105", "copies_per_cell": 259.6, "sd_peptides": 139.0, "peptides": [161.3, 357.9], "complex_stoichiometry": "1 per spike tip"}
+  },
+  "acinetobacter_baylyi_adp1": {
+    "TagX":  {"uniprot": "Q6F913", "locus": "ACIAD2699", "refseq": "WP_026056969.1", "copies_per_cell": 340.7, "sd_peptides": 24.0, "peptides": [323.7, 357.7], "complex_stoichiometry": "IM-anchored VanY/M15C L,D-endopeptidase"}
+  }
+}

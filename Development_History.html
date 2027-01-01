@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>T6SS-3D-Animation &mdash; Development Chronicle (v0.1 &rarr; v5.0)</title>
+  <meta name="description" content="Quantitative 3D Molecular Modeling &amp; Virtual Live-Cell Microscopy of the Type 6 Secretion System" />
+  <meta name="keywords" content="t6ss, type-6-secretion-system, vibrio-cholerae, structural-biology, cryo-em, alphafold, blender, fluorescence-microscopy, structured-illumination-microscopy, confocal-microscopy, biophysics, 3d-modeling" />
+  <style>
+    :root {
+      --bg: #0b111b;
+      --surface: #111927;
+      --surface-2: #172133;
+      --border: #25344d;
+      --text: #e6edf7;
+      --muted: #93a6c2;
+      --accent: #38bdf8;
+      --green: #4ade80;
+      --amber: #f59e0b;
+      --red: #f87171;
+      --purple: #a78bfa;
+      --teal: #2dd4bf;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.62;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code, pre {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+    }
+    code {
+      background: #1a2538;
+      color: #cfe8ff;
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid #263650;
+    }
+    pre {
+      background: #0a0f18;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      overflow-x: auto;
+      line-height: 1.48;
+      color: #d6e4f7;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 275px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+    nav.sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 18px 14px;
+    }
+    nav.sidebar h2 {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin: 16px 0 8px;
+    }
+    nav.sidebar a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 5px 9px;
+      margin: 2px 0;
+      border-radius: 6px;
+      color: var(--text);
+      font-size: 12.5px;
+      gap: 6px;
+    }
+    nav.sidebar a:hover {
+      background: var(--surface-2);
+      text-decoration: none;
+      color: var(--accent);
+    }
+    nav.sidebar .nav-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      color: var(--teal);
+      background: rgba(45, 212, 191, 0.12);
+      border: 1px solid rgba(45, 212, 191, 0.3);
+      padding: 0 5px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+    main {
+      padding: 28px 38px 64px;
+      max-width: 1260px;
+    }
+    header.hero {
+      background: linear-gradient(135deg, #101b2d 0%, #0d1624 58%, #122431 100%);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 26px 30px;
+      margin-bottom: 24px;
+    }
+    header.hero h1 {
+      margin: 0 0 8px;
+      font-size: 25px;
+      line-height: 1.25;
+      color: #f4f8ff;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 14.5px;
+      margin: 0 0 18px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 11px;
+    }
+    .kpi {
+      background: rgba(17, 25, 39, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 14px;
+    }
+    .kpi .lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi .val { font-size: 17.5px; font-weight: 700; color: #f8fbff; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    section {
+      margin: 26px 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 26px;
+    }
+    section h2 {
+      margin: 0 0 14px;
+      font-size: 19.5px;
+      color: #f0f6ff;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    section h3 {
+      margin: 20px 0 10px;
+      font-size: 15.5px;
+      color: var(--accent);
+    }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .pill:hover { border-color: var(--accent); color: var(--accent); }
+    .pill.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--accent);
+      color: #e0f4ff;
+      font-weight: 600;
+    }
+    .milestone-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 22px;
+      margin: 18px 0;
+      position: relative;
+    }
+    .milestone-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #263752;
+    }
+    .milestone-head h3 {
+      margin: 0;
+      font-size: 17px;
+      color: #f4f8ff;
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .tag-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 6px;
+      background: rgba(45, 212, 191, 0.15);
+      color: var(--teal);
+      border: 1px solid rgba(45, 212, 191, 0.4);
+    }
+    .sha-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      cursor: pointer;
+    }
+    .time-badge {
+      font-size: 12px;
+      color: var(--muted);
+      background: rgba(11, 17, 27, 0.65);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .cat-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 6px 0 12px;
+    }
+    .cat-chip {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: #101827;
+      color: #a9bed8;
+      border: 1px solid #273750;
+    }
+    .callout-fix {
+      background: rgba(245, 158, 11, 0.08);
+      border-left: 3px solid var(--amber);
+      border-radius: 0 8px 8px 0;
+      padding: 11px 14px;
+      margin: 12px 0;
+    }
+    .callout-bug {
+      background: rgba(248, 113, 113, 0.08);
+      border-left: 3px solid var(--red);
+      border-radius: 0 8px 8px 0;
+      padding: 11px 14px;
+      margin: 12px 0;
+    }
+    .callout-note {
+      background: rgba(56, 189, 248, 0.08);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 11px 14px;
+      margin: 12px 0;
+    }
+    .fig-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    figure {
+      margin: 0;
+      background: #0d1522;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+    figure:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #05080f;
+    }
+    figcaption {
+      padding: 9px 12px;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      line-height: 1.45;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 12.8px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #162134;
+      color: #dce9fa;
+      font-weight: 600;
+    }
+    tr:nth-child(even) td { background: rgba(23, 33, 51, 0.45); }
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+      gap: 16px;
+      margin: 16px 0;
+    }
+    .compare-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .compare-card h4 {
+      margin: 0 0 10px;
+      font-size: 14.5px;
+      color: #f0f6ff;
+    }
+    .compare-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 15, 0.92);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 9999;
+    }
+    #lightbox img {
+      max-width: 94vw;
+      max-height: 82vh;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.7);
+    }
+    #lb-cap {
+      margin-top: 12px;
+      color: var(--text);
+      font-size: 13.5px;
+      max-width: 960px;
+      text-align: center;
+    }
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+      nav.sidebar { position: relative; height: auto; border-right: none; border-bottom: 1px solid var(--border); }
+      main { padding: 18px 16px 48px; }
+      .compare-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="layout">
+  <nav class="sidebar">
+    <h2>Chronicle &amp; Docs</h2>
+    <a href="index.html"><span>Project Portal</span><span class="nav-tag">Home</span></a>
+    <a href="T6SS_Technical_Report.html"><span>v4 Technical Report</span><span class="nav-tag">Spec</span></a>
+    <a href="AGENTS.md"><span>Agent Instructions</span><span class="nav-tag">AI</span></a>
+    <a href="README.md"><span>Repository README</span><span class="nav-tag">Doc</span></a>
+    <a href="#sec-overview"><span>Evolution Matrix</span><span class="nav-tag">Table</span></a>
+    <a href="#sec-compare"><span>Before / After</span><span class="nav-tag">4 Pairs</span></a>
+
+    <h2>Tagged Milestones</h2>
+    <a href="#m-v01"><span>1. E. coli MCP Proof</span><span class="nav-tag">v0.1</span></a>
+    <a href="#m-v02"><span>2. 1 nm Scale &amp; Vibrio</span><span class="nav-tag">v0.2</span></a>
+    <a href="#m-v03"><span>3. Headless WSL2 &amp; Wave</span><span class="nav-tag">v0.3</span></a>
+    <a href="#m-v04"><span>4. PDB, Motor v2 &amp; Diffusion</span><span class="nav-tag">v0.4</span></a>
+    <a href="#m-v05"><span>5. 6-Start Fix &amp; MANIFOLD</span><span class="nav-tag">v0.5</span></a>
+    <a href="#m-v06"><span>6. Full 3D Slice &amp; PSF</span><span class="nav-tag">v0.6</span></a>
+    <a href="#m-v07"><span>7. 5-Ramp Prep &amp; 2&times;2 Quad</span><span class="nav-tag">v0.7</span></a>
+    <a href="#m-v08"><span>8. Strict Pools &amp; Kinetix</span><span class="nav-tag">v0.8</span></a>
+    <a href="#m-v09"><span>9. Slow-Mo &amp; Option B Knee</span><span class="nav-tag">v0.9</span></a>
+    <a href="#m-v10"><span>10. OMX Flex 2D/3D-SIM</span><span class="nav-tag">v1.0</span></a>
+    <a href="#m-v11"><span>11. 1 Hz Cadence &amp; Walks</span><span class="nav-tag">v1.1</span></a>
+    <a href="#m-v40"><span>12. Full v4.0 NumPy 5-Ch</span><span class="nav-tag">v4.0</span></a>
+    <a href="#m-v41"><span>13. Dual-Engine &amp; PiPs</span><span class="nav-tag">v4.1</span></a>
+    <a href="#m-v42"><span>14. TIRF-SIM, 4K &amp; RTHigh</span><span class="nav-tag">v4.2</span></a>
+    <a href="#m-v43"><span>15. EEVEE_HQ, DOF &amp; Workers</span><span class="nav-tag">v4.3</span></a>
+    <a href="#m-v44"><span>16. 3D Tile 0 &amp; Subtitles</span><span class="nav-tag">v4.4</span></a>
+    <a href="#m-v45"><span>17. AGENTS.md &amp; Hygiene</span><span class="nav-tag">v4.5</span></a>
+    <a href="#m-v50"><span>18. Monorepo, Cinema, NY2027 &amp; HPC</span><span class="nav-tag">v5.0</span></a>
+
+    <h2>GitHub Staging</h2>
+    <a href="#sec-git"><span>Explore &amp; Push Tags</span><span class="nav-tag">Git</span></a>
+    <a href="#sec-attr"><span>Attribution Notices</span><span class="nav-tag">CC</span></a>
+  </nav>
+
+  <main>
+    <header class="hero">
+      <h1>T6SS-3D-Animation: Quantitative 3D Molecular Modeling &amp; Virtual Live-Cell Microscopy of the Type 6 Secretion System &mdash; Development Chronicle (v0.1 &rarr; v5.0)</h1>
+      <p class="subtitle">
+        A chronological engineering and biophysics record spanning <strong>44 days</strong> (<code>2026-11-18</code> &rarr; <code>2026-12-31</code>), continuous scientific &amp; look-dev refinements, and <strong>18 development milestones</strong> (<code>v0.1</code> &rarr; <code>v5.0</code>) from first Blender MCP test shapes to a unified <strong>Blender 5.3</strong> monorepo powering the <strong>Full</strong>, <strong>Short</strong>, and <strong>New Year 2027</strong> animations with dual-GPU Vulkan <code>EEVEE_Cinema</code>, <strong>sciCORE HPC SLURM</strong> arrays, and pure-NumPy 5-channel virtual microscopy.
+      </p>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="lbl">Development Span</div><div class="val">Nov 18 &rarr; Dec 31, 2026</div></div>
+        <div class="kpi"><div class="lbl">Render &amp; Res</div><div class="val">7 Presets &bull; 4K &bull; HPC</div></div>
+        <div class="kpi"><div class="lbl">Chronicle Milestones</div><div class="val">v0.1 &rarr; v5.0 (18)</div></div>
+        <div class="kpi"><div class="lbl">Animations</div><div class="val">Full / Short / NY 2027</div></div>
+        <div class="kpi"><div class="lbl">T6SS Assemblies</div><div class="val">1 &rarr; 47 Sites (+10 NY)</div></div>
+        <div class="kpi"><div class="lbl">Optical Modalities</div><div class="val">WF/TIRF/SDCM/SIM</div></div>
+      </div>
+    </header>
+
+    <section id="sec-overview">
+      <h2>Master Architecture &amp; Capability Evolution</h2>
+      <p>
+        Every major architectural pivot across the 18 development milestones was driven by direct visual or quantitative audits: catching false post-contraction tube elongation on Day 1, moving complex Geometry Nodes offline from inline MCP calls to headless WSL2 <code>bpy 5.2.2</code>, catching Blender 5.2's <code>LOGARITHM</code> base default, fixing a <code>12-start</code> C&alpha; sheath artifact back to authentic <code>6-start</code> cryo-EM geometry, enforcing exact whole-cell proteomic conservation, moving all 5-channel optical imaging into a transparent pure-NumPy physics engine, adding <code>1.49 NA</code> TIRF / <code>2D TIRF-SIM</code> alongside smoothed <code>EEVEE_HQ</code> and metric-calibrated <code>RTHigh</code> DOF look-dev, introducing the translucent-IM Tile 0 <code>3D model</code> crossfade + dual-audience calm subtitles, and formalizing dedicated <code>AGENTS.md</code> invariants and repository hygiene.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Tag &amp; Date (UTC)</th>
+            <th>Organism &amp; Envelope</th>
+            <th>Structural Templates</th>
+            <th>Timeline &amp; Sites</th>
+            <th>Diffusion Physics</th>
+            <th>Optical Simulation &amp; Output</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>v0.1</code><br>Nov 18 13:35</td>
+            <td>Generic <em>E. coli</em> rod + 8 flagella + nucleoid</td>
+            <td>Procedural capsules &amp; tubes</td>
+            <td>Prototype cutaway (Windows MCP)</td>
+            <td>Static spheres</td>
+            <td>Blender GUI viewport via <code>blender-mcp</code></td>
+          </tr>
+          <tr>
+            <td><code>v0.2</code><br>Nov 18 17:17</td>
+            <td>Metric <em>E. coli</em> &rarr; curved <em>Vibrio</em> + 1 polar flagellum</td>
+            <td><code>1 BU = 1 nm</code> geometric T6SS</td>
+            <td>1 site; fixed Hcp halt &amp; ClpV recycling</td>
+            <td>Manual wiggling keyframes</td>
+            <td>Viewport OpenGL screenshots</td>
+          </tr>
+          <tr>
+            <td><code>v0.3</code><br>Nov 18 20:21</td>
+            <td>Curved <em>Vibrio cholerae</em> (<code>750 &times; 2500 nm</code>), DNA removed</td>
+            <td>PDB C&alpha; early protomers (headless WSL2)</td>
+            <td>Continuous ring-by-ring + soliton contraction</td>
+            <td>Procedural GN noise displacement</td>
+            <td>First headless script build + Windows OpenGL MP4</td>
+          </tr>
+          <tr>
+            <td><code>v0.4</code><br>Nov 19 00:35</td>
+            <td>Curved spherocylinder (<code>840 &times; 2333 nm</code>), 22-part Motor v2</td>
+            <td>Cryo-EM PDBs (<code>5MXN, 3J9G, 6GIY, 6IXH, 6DJU, 6HS5, 4MTK</code>)</td>
+            <td>9 T6SS sites + LPS &amp; 3D PG meshwork</td>
+            <td><code>Simulation Zone</code> Box-Muller (base <code>e</code> fix)</td>
+            <td>Portable <code>T6SS_Animation/</code> repo layout + docs</td>
+          </tr>
+          <tr>
+            <td><code>v0.5</code><br>Nov 19 16:48</td>
+            <td>Evenly spaced 9 sites across <code>[-860, +850] nm</code></td>
+            <td>Heavy-atom <code>6-start</code> <code>5MXN/3J9G</code> (<code>0.139 nm</code> RMSD)</td>
+            <td><code>2,550 f</code> (7 Acts), camera-parented HUDs</td>
+            <td>Uniform <code>100&times;</code> step / <code>1,000&times;</code> rotation</td>
+            <td><code>MANIFOLD</code> boolean + GPU LODs (<code>&gt;60&times;</code> eval speedup)</td>
+          </tr>
+          <tr>
+            <td><code>v0.6</code><br>Nov 19 18:25</td>
+            <td>100% full-3D cell &amp; 13-stator motor sliced live</td>
+            <td>High-detail meshes restored (<code>832</code>-face VipAB)</td>
+            <td><code>4,200 f</code> (<code>140 s</code>), 14 sites, Act 8/9 reveal</td>
+            <td>Full-3D trajectories (<code>Keep_Sliced_For_GI</code>)</td>
+            <td>First <code>100&times;/1.45 NA</code> 2D/4-band PSF fluorescence</td>
+          </tr>
+          <tr>
+            <td><code>v0.7</code><br>Nov 19 23:43</td>
+            <td>Gray OM, magenta <code>TssJLM</code> pool, 4 diffusing Hcp chunks</td>
+            <td>Sub-nm templates (<code>~1,228</code> faces VipAB)</td>
+            <td><code>5,200 f</code>, 21 sites, <code>GN_Bio_Clock</code> <code>1&times;&rarr;5&times;</code></td>
+            <td><code>74</code> &rarr; <code>110</code> per-object <code>PACKED</code> bakes</td>
+            <td>2&times;2 grayscale quad + Python <code>render_parallel.py</code></td>
+          </tr>
+          <tr>
+            <td><code>v0.8</code><br>Nov 20 02:37</td>
+            <td>Conserved pools via <code>N_Free_Count</code> + <code>after_retire</code></td>
+            <td>Doubled <code>ClpV₆</code> (<code>10.7:1</code>VipAB:ClpV₆)</td>
+            <td><code>5,200 f</code>, 1-decimal clock, <code>1.45 NA</code> PSF</td>
+            <td>Tapered-pole reflection + exact conservation</td>
+            <td>32-bit EXR calibrated 1:1 emission + Kinetix 12-bit sCMOS</td>
+          </tr>
+          <tr>
+            <td><code>v0.9</code><br>Nov 20 09:26</td>
+            <td>5-ramp <code>GN_Bio_Clock</code>, CCW motor @ <code>0.2 Hz</code> slow-mo</td>
+            <td>Unchanged PDBs; Hero <code>Site_05</code> <code>5,000&times;</code> wave</td>
+            <td><code>6,000 f</code> (<code>200 s</code>), <code>0.01 f</code> fluor contractions</td>
+            <td><code>&radic;Speed_Mult</code> scaling per ramp</td>
+            <td>Option B soft-knee (<code>C=0.82</code>) + <code>0.5 s</code> 65 nm ramp</td>
+          </tr>
+          <tr>
+            <td><code>v1.0</code><br>Nov 20 14:04</td>
+            <td>Appended 9 oblique/mid-plane OMX sites (<code>Site_22..30</code>)</td>
+            <td>Frozen <code>orig_sites[:21]</code> parity</td>
+            <td><code>7,050 f</code> (<code>235 s</code>), 30 sites, compact HUDs</td>
+            <td>Vectorized <code>render_sim_worker.py</code></td>
+            <td>DeltaVision OMX Flex <code>2D-SIM</code> &amp; 7-slice <code>3D-SIM</code></td>
+          </tr>
+          <tr>
+            <td><code>v1.1</code><br>Nov 20 20:18</td>
+            <td>Kinetix <code>20 ms</code> vs <code>100 ms</code> + <code>pco.edge 4.2</code> OMX</td>
+            <td>Oligomer noise sensitivity tests</td>
+            <td>Real <code>1 Hz</code> camera cadence (<code>6 f</code> hold = <code>5&times;</code>)</td>
+            <td>Multi-frame Brownian walks during exposure</td>
+            <td>Separated <code>render_kinetix_worker.py</code> (3-ch NumPy)</td>
+          </tr>
+          <tr>
+            <td><code>v4.0</code><br>Nov 22 01:22</td>
+            <td>Full <code>TssJ₁₅L₁₀M₁₀</code> + <code>5.5 nm</code> PG &amp; dynamic <code>TagX</code> hole</td>
+            <td><code>6IXH + AF Q9KN45/Q9KN50/Q6F913</code>, <code>TssBC</code> rename</td>
+            <td><code>7,250 f</code> (<code>241.7 s</code>), 42 sites, 8 rotating 3D PiPs</td>
+            <td><code>TssBC/G/ClpV₆/TssA₁₂</code> + 2D <code>TssM</code> walks (<code>0.000%</code> err)</td>
+            <td>5-ch Pure-NumPy WF + CrestOptics SDCM/5-slice 3D-RL + 9-slice SIM</td>
+          </tr>
+          <tr>
+            <td><code>v4.1</code><br>Nov 22 17:00</td>
+            <td><code>~34 nm</code> PG portal &amp; <code>1.0 s</code> MC initiation</td>
+            <td>Redesigned PiPs + bundled <code>DejaVuSans</code> fonts</td>
+            <td><code>7,250 f</code>, Act 4 transparency window</td>
+            <td><code>PHI_0 = 1.50 e⁻/FP/20 ms</code> (~<code>85%</code> WF100 well)</td>
+            <td>Dual-engine Cycles Option 3 (<code>1..3420</code> + 30f seam) &amp; LUT calibrations</td>
+          </tr>
+          <tr>
+            <td><code>v4.2</code><br>Nov 23 01:30</td>
+            <td><code>171 nm</code> Act 4 zoom, HUD/scalebar/copyright polish, <code>2.67&times;</code> Baseplate PiP</td>
+            <td>Tiered <code>RTHigh</code> all-molecule <code>SUBSURF</code>, Random Walk SSS &amp; micro-bump</td>
+            <td><code>7,700 f</code> (<code>256.7 s</code>), <strong>47 sites</strong> (coverslip TIRF), <code>1080p / 4K</code></td>
+            <td><code>TssB 3.80, ClpV₆ 1.20, TssG 1.50, TssA₁₂ 1.15, TssM 0.05</code> &mu;m&sup2;/s</td>
+            <td>Seamless Large-Cell PSF (<code>3726..3890</code>), <code>1.49 NA</code> TIRF + <code>2D TIRF-SIM</code>, isolated <code>Scene_HUD</code> bokeh &amp; <code>render_overnight_all.py</code></td>
+          </tr>
+          <tr>
+            <td><code>v4.3</code><br>Nov 24 08:20</td>
+            <td>Windows <code>Scene_HUD</code> ViewLayer sync &amp; <code>BKE_view_layer_copy_data</code> crash fix</td>
+            <td>Added <code>EEVEE_HQ</code> smoothed preset (+ lvl-2 3D PiPs) &amp; bumped <code>RTLow</code> to <code>48</code>s</td>
+            <td>5 presets &times; <code>1080p / 4K</code> (10 overnight batch jobs); standard <code>EEVEE</code> unchanged</td>
+            <td>Preserved identical Brownian diffusion physics; accelerated CPU <code>3726..7700</code> fan-out</td>
+            <td>Metric-calibrated <code>RTHigh</code> DOF (<code>k = 0.013</code> + pre-seam ramp) &amp; split <code>--eevee-workers</code> / <code>--cycles-workers</code> / <code>--fluor-workers</code></td>
+          </tr>
+          <tr>
+            <td><code>v4.4</code><br>Nov 25 11:45</td>
+            <td>Tile 0 translucent distal <code>Inner_Plasma_Membrane</code> (<code>Y &ge; 0</code>)</td>
+            <td>Cycles <code>3D model</code> Tile 0 worker + orange <code>TssG</code> HUD pill (<code>#FF7A00</code>)</td>
+            <td><code>Merge &rarr; 3D model</code> crossfade (<code>f=3960..3990</code>) + dual-audience <code>subtitles/</code></td>
+            <td>Preserved identical Brownian diffusion physics; rebaked 1080p/4K HUD LUT assets</td>
+            <td><code>--tile0-mode {model3d,merge}</code> in <code>render_parallel.py</code> &amp; calm-pace <code>.srt</code>/<code>_VO.txt</code></td>
+          </tr>
+          <tr>
+            <td><code>v4.5</code><br>Nov 30 21:05</td>
+            <td>Focused movie repository scope retaining <em>Vibrio</em> polar flagellum</td>
+            <td>Dedicated <code>AGENTS.md</code> invariants &amp; clean staging hygiene</td>
+            <td>Pure movie pipeline (<code>1..7700</code>, <code>47</code> sites, <code>subtitles/</code>)</td>
+            <td>Pure Blender <code>Simulation Zone</code> + NumPy optical pipeline</td>
+            <td>Clean documentation portals (<code>README.md</code>, <code>index.html</code>, chronicle &amp; report)</td>
+          </tr>
+          <tr>
+            <td><code>v5.0</code><br>Dec 31</td>
+            <td>Unified monorepo (<code>Full</code>, <code>Short</code> flagellum-free &amp; <code>New Year 2027</code>); uniform <code>5.5 nm</code> PG &amp; <code>EXACT</code> liner</td>
+            <td>Blender <code>5.3.0</code>, <code>EEVEE_Cinema</code>/<code>Ultra</code>, <code>Act8_Liner_Fade v1</code>, <code>Keep_Assembled_Rim=1.0</code>, <code>v2</code> NY sheath flashes</td>
+            <td><code>Full 1..7700</code>, <code>Short 765..7700</code> (<code>--variant short</code>), <code>NY 2027 1..750</code> (<code>6.4 MB</code> cache-free)</td>
+            <td>Added <code>+1.0 s</code> willow firework cascade, pure-NumPy 48 kHz SFX synthesizer &amp; LZW GIF89a encoder</td>
+            <td>Dual-GPU Vulkan EEVEE pinning, <code>14</code>-job overnight runner, <strong>sciCORE <code>16&times; RTX 4090</code> SLURM</strong> (<code>~1 h 25 m</code> 4K <code>RTHigh</code>) &amp; <code>RENDERING_GUIDE.md</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="sec-compare">
+      <h2>Visual Progression: Four Key Before &amp; After Milestones</h2>
+      <div class="compare-grid">
+        <div class="compare-card">
+          <h4>1. Day 1 E. coli MCP Prototype (v0.1) &rarr; v4 Vibrio &amp; Facts HUD (v4.0)</h4>
+          <div class="compare-pair">
+            <figure onclick="openLightbox(this)">
+              <img src="docs/history/s01a_ecoli_rod.jpg" alt="Day 1 E. coli rod with 8 flagella" />
+              <figcaption><strong>v0.1 (Nov 18 13:26 UTC):</strong> Initial grey cylinder+hemispheres with 8 peritrichous flagella in Windows Blender GUI.</figcaption>
+            </figure>
+            <figure onclick="openLightbox(this)">
+              <img src="docs/images/v4_fig01_act1_facts_f160.png" alt="v4 Vibrio cholerae Act 1 exterior facts" />
+              <figcaption><strong>v4.0 (Nov 22):</strong> Curved cryo-ET envelope, dense LPS carpet, Na<sup>+</sup> polar flagellar sheath &amp; clean facts panel.</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="compare-card">
+          <h4>2. Curvature Pinch Bug &rarr; Authentic Cryo-ET Curved Spherocylinder (v0.4)</h4>
+          <div class="compare-pair">
+            <figure onclick="openLightbox(this)">
+              <img src="docs/history/s04a_almond_curvature_bug.jpg" alt="Pre-fix almond-shaped pole pinch bug" />
+              <figcaption><strong>Pre-v0.4 Bug (step 1469):</strong> Analytic profile radius tapered unevenly at the curve, pinching the cell into a sharp almond silhouette.</figcaption>
+            </figure>
+            <figure onclick="openLightbox(this)">
+              <img src="docs/history/s04b_pdb_motor_simzone.jpg" alt="Fixed true curved spherocylinder with 22-part polar motor" />
+              <figcaption><strong>v0.4 Fixed (step 1655):</strong> True circular-cross-section swept spherocylinder, flush baseplates, 22-part motor v2 &amp; PDB templates.</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="compare-card">
+          <h4>3. 12-Start C&alpha; Sheath Artifact &rarr; True 6-Start Cryo-EM Helix (v0.5)</h4>
+          <div class="compare-pair">
+            <figure onclick="openLightbox(this)">
+              <img src="docs/history/s05a_sheath_12start_vs_6start.png" alt="12-start C-alpha artifact vs 6-start heavy-atom sheath" />
+              <figcaption><strong>v0.5 Audit (<code>sheath_comparison.png</code>):</strong> <code>44</code>-residue sequence ID mismatch split Domain 3 into 12 starts (left/center); heavy-atom <code>auth_seq_id</code> Kabsch restored 6-start grooves.</figcaption>
+            </figure>
+            <figure onclick="openLightbox(this)">
+              <img src="docs/history/s05b_sheath_5mxn_vs_3j9g.png" alt="Extended 5MXN vs contracted 3J9G sheath grooves" />
+              <figcaption><strong>v0.5 Verification:</strong> Extended <code>5MXN</code> vs contracted <code>3J9G</code> grafted Domain 3 (<code>0.139 nm</code> RMSD, <code>-42&deg;</code> hinge tilt, continuous outer groove).</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="compare-card">
+          <h4>4. Early 3-Ch Widefield PSF (v0.6) &rarr; 5-Ch Confocal+RL &amp; 9-Slice 3D-SIM (v4.0)</h4>
+          <div class="compare-pair">
+            <figure onclick="openLightbox(this)">
+              <img src="docs/history/s06b_early_psf_reveal.jpg" alt="Early Stage 12 EEVEE PSF fluorescence blur" />
+              <figcaption><strong>v0.6 Early PSF (step 2960):</strong> First EEVEE Compositor blur experiment on closed 3D cell prior to EXR calibration &amp; Lin et al. copy conservation.</figcaption>
+            </figure>
+            <figure onclick="openLightbox(this)">
+              <img src="docs/history/s12b_v4_9slice_3dsim.png" alt="v4 pure-NumPy 5-channel 9-slice 3D-SIM Z-MIP" />
+              <figcaption><strong>v4.0 Pure-NumPy (step 6231):</strong> 5-channel (<code>TssB, ClpV, TssG, TssM, TssA</code>) oligomer diffusion + 9-slice OMX 3D-SIM Z-MIP (<code>int_rat=0.0379</code>).</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-timeline">
+      <h2>Chronological Milestone Cards (<code>v0.1</code> &rarr; <code>v5.0</code>)</h2>
+      <div class="filter-bar">
+        <span style="color:var(--muted);font-size:12.5px;margin-right:4px;">Filter milestones by topic:</span>
+        <button class="pill active" onclick="filterMilestones('all', this)">All Milestones (18)</button>
+        <button class="pill" onclick="filterMilestones('structure', this)">Structural Biology &amp; PDB/AF</button>
+        <button class="pill" onclick="filterMilestones('physics', this)">Physics &amp; Brownian Diffusion</button>
+        <button class="pill" onclick="filterMilestones('blender', this)">Blender / GPU &amp; Architecture</button>
+        <button class="pill" onclick="filterMilestones('optics', this)">Fluorescence &amp; Camera Noise</button>
+        <button class="pill" onclick="filterMilestones('sim', this)">Confocal, RL Deconv &amp; OMX SIM</button>
+        <button class="pill" onclick="filterMilestones('hud', this)">HUDs, PiPs &amp; Framing</button>
+      </div>
+
+      <!-- v0.1 -->
+      <article class="milestone-card" id="m-v01" data-cats="blender structure">
+        <div class="milestone-head">
+          <h3>Milestone 1 &mdash; Windows 11 Blender MCP Bridge &amp; Day 1 <em>E. coli</em> Proof of Concept</h3>
+          <div class="meta-row">
+            <span class="tag-badge">v0.1</span>
+            <span class="sha-badge">milestone</span>
+            <span class="time-badge">2026-11-18 13:35 UTC (Steps 0&ndash;220)</span>
+          </div>
+        </div>
+        <div class="cat-badges"><span class="cat-chip">Blender / GPU</span><span class="cat-chip">Structural Biology</span></div>
+        <p><strong>Goal:</strong> Connect Antigravity running inside WSL2 Linux to the user's live GPU-accelerated Blender 5.2 GUI on Windows 11 via <code>localhost:9876</code>, build an initial rod-shaped bacterium with multiple helical flagella, and cut a window to show rotating motors and nucleoid DNA.</p>
+        <p><strong>Implementation:</strong> Configured Blender Lab's <code>blender-mcp</code> bridge (via <code>pixi</code>) and authored inline <code>execute_blender_code</code> scripts (archived in <code>prototypes/stage01_ecoli_mcp.py</code>) to build a teal spherocylinder envelope, 8 peritrichous sinusoidal flagella, pink nucleoid strands, and an animated rectangular cutaway.</p>
+        <div class="callout-fix">
+          <strong>Setup &amp; Early Iteration:</strong> Established reliable TCP/MCP bridging across the WSL2&harr;Windows boundary and confirmed hardware OpenGL viewport previews via live MCP screenshots.
+        </div>
+        <div class="fig-grid">
+          <figure onclick="openLightbox(this)">
+            <img src="docs/history/s01a_ecoli_rod.jpg" alt="Day 1 E. coli rod and 8 peritrichous flagella" />
+            <figcaption><code>s01a</code> (Nov 18 13:26 UTC, step 189): Very first bacterial cell &mdash; unshaded grey rod with 8 flagella.</figcaption>
+          </figure>
+          <figure onclick="openLightbox(this)">
+            <img src="docs/history/s01b_ecoli_cutaway.jpg" alt="Teal E. coli longitudinal window cutaway" />
+            <figcaption><code>s01b</code> (Nov 18 13:35 UTC, step 220): Teal envelope, amber/gold cell wall rim, nucleoid curves &amp; animated cutaway window.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- v0.2 -->
+      <article class="milestone-card" id="m-v02" data-cats="structure physics">
+        <div class="milestone-head">
+          <h3>Milestone 2 &mdash; Metric <code>1 BU = 1 nm</code> Calibration, Non-Degradative ClpV &amp; Switch to <em>Vibrio cholerae</em></h3>
+          <div class="meta-row">
+            <span class="tag-badge">v0.2</span>
+            <span class="sha-badge">milestone</span>
+            <span class="time-badge">2026-11-18 17:17 UTC (Steps 229&ndash;468)</span>
+          </div>
+        </div>
+        <div class="cat-badges"><span class="cat-chip">Structural Biology</span><span class="cat-chip">Physics &amp; Diffusion</span></div>
+        <p><strong>Goal:</strong> Rescale the scene so every Blender unit equals <code>1 nm</code> (<code>scale_length = 1e-9</code>) matching real bacterial dimensions, then prototype T6SS assembly, sheath contraction, Hcp firing, and ClpV-mediated recycling in curved <em>Vibrio cholerae</em>.</p>
+        <p><strong>Implementation:</strong> Authored metric <code>step255/step277/step318/step433</code> builders (archived in <code>prototypes/stage02_metric_ecoli_t6ss.py</code> and <code>stage02b_vibrio_clpv_proto.py</code>) with baseplate, contractile sheath, internal Hcp tube, hexameric ClpV rings, and a curved bean-shaped cell with a single polar flagellum.</p>
+        <div class="callout-bug">
+          <strong>Biophysical Bugs Caught Immediately by User:</strong> Early prototypes (1) kept translating the Hcp needle forward while shortening the contracted sheath downward (falsely suggesting disassembly pushes the tube), and (2) "degraded" disassembled subunits instead of recycling them into free cytoplasmic pools. Fixed both by locking axial Hcp displacement at contraction completion and seeding cytoplasmic monomer pools.
+        </div>
+        <div class="fig-grid">
+          <figure onclick="openLightbox(this)">
+            <img src="docs/history/s02a_t6ss_metric.jpg" alt="First 1 BU = 1 nm T6SS assembly inside E. coli" />
+            <figcaption><code>s02a</code> (Nov 18 13:59 UTC, step 282): First biologically scaled (<code>1 BU = 1 nm</code>) green sheath spanning cytoplasm.</figcaption>
+          </figure>
+          <figure onclick="openLightbox(this)">
+            <img src="docs/history/s02b_vibrio_curved_proto.jpg" alt="Curved Vibrio cholerae with single polar flagellum" />
+            <figcaption><code>s02b</code> (Nov 18 17:16 UTC, step 442): Switch to curved <em>Vibrio cholerae</em> with single polar flagellum &amp; cytoplasm wiggling.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- v0.3 -->
+      <article class="milestone-card" id="m-v03" data-cats="blender structure physics">
+        <div class="milestone-head">
+          <h3>Milestone 3 &mdash; Headless WSL2 <code>bpy 5.2.2</code> Migration, Continuous Polymerization &amp; Soliton Wave</h3>
+          <div class="meta-row">
+            <span class="tag-badge">v0.3</span>
+            <span class="sha-badge">milestone</span>
+            <span class="time-badge">2026-11-18 20:21 UTC (Steps 503&ndash;1114)</span>
+          </div>
+        </div>
+        <div class="cat-badges"><span class="cat-chip">Blender / GPU</span><span class="cat-chip">Structural Biology</span><span class="cat-chip">Physics &amp; Diffusion</span></div>
+        <p><strong>Goal:</strong> Abandon fragile inline MCP code blocks for maintainable local Python modules (<code>scripts/</code> + <code>skills/blender-headless-wsl2/</code>), replace chunked sheath assembly with continuous ring-by-ring recruitment directly beneath <code>TssA</code>, implement a traveling contraction wave, remove DNA distraction, and adopt <code>0.75 &times; 2.5 &mu;m</code> <em>Vibrio</em> sizing.</p>
+        <div class="callout-fix">
+          <strong>Engineering Problems Solved:</strong> (1) Headless WSL2 Software-GL renders ran at <strong>512.5 s/frame</strong> (~179 h est. for 1,260 f) &mdash; solved via hybrid workflow: build <code>.blend</code> offline in WSL2 <code>bpy 5.2.2</code>, then trigger Windows GPU OpenGL viewport/EEVEE export (~45&ndash;75 ms/f). (2) Unsubdivided Boolean cutters generated concave 632-vertex N-gon "curtains" bridging across the cytoplasm &mdash; fixed with cutter subdivision, <code>TRIANGULATE(CLIP)</code>, and hiding stray axis overlays.
+        </div>
+        <div class="fig-grid">
+          <figure onclick="openLightbox(this)">
+            <img src="docs/history/s03a_headless_vibrio_dna.jpg" alt="Headless WSL2 Vibrio with continuous assembly and LPS" />
+            <figcaption><code>s03a</code> (Nov 18 18:06 UTC, step 684): First headless WSL2 <code>bpy 5.2.2</code> modular build with LPS hair carpet &amp; continuous ring growth.</figcaption>
+          </figure>
+          <figure onclick="openLightbox(this)">
+            <img src="docs/history/s03b_dna_removed_full_section.jpg" alt="DNA removed with full pole-to-pole cross section" />
+            <figcaption><code>s03b</code> (Nov 18 20:20 UTC, step 1035): Nucleoid DNA removed, <code>TssA</code> cap seated directly atop sheath, full pole-to-pole section &amp; first Hcp disassembly.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- v0.4 -->
+      <article class="milestone-card" id="m-v04" data-cats="structure physics blender">
+        <div class="milestone-head">
+          <h3>Milestone 4 &mdash; Authentic Cryo-EM PDB Templates, 22-Part Polar Motor v2 &amp; <code>Simulation Zone</code> Diffusion</h3>
+          <div class="meta-row">
+            <span class="tag-badge">v0.4</span>
+            <span class="sha-badge">milestone</span>
+            <span class="time-badge">2026-11-19 00:35 UTC (Steps 1279&ndash;1712)</span>
+          </div>
+        </div>
+        <div class="cat-badges"><span class="cat-chip">Structural Biology</span><span class="cat-chip">Physics &amp; Diffusion</span><span class="cat-chip">Blender / GPU</span></div>
+        <p><strong>Goal:</strong> Ground every complex in experimental structural biology and real diffusion physics: import PDB/cryo-EM structures (<code>5MXN, 3J9G, 6GIY, 6IXH, 4MTK, 4JIV, 6DJU, 6HS5, 4YBB</code>), construct a detailed 22-part <em>Vibrio</em> polar flagellar motor (<code>EMD-8802</code>, H/T/basal disk rings), implement native Blender 5.2 <code>Simulation Zone</code> Brownian diffusion, and organize <code>T6SS_Animation/</code> into a portable Pixi repository (step 1698).</p>
+        <div class="callout-bug">
+          <strong>Multiple Silent Trap Bugs Discovered &amp; Fixed:</strong>
+          <ul>
+            <li><strong>Blender 5.2 <code>LOGARITHM</code> Default Base:</strong> <code>ShaderNodeMath('LOGARITHM')</code> silently defaults Base to <code>0.5</code> instead of <code>math.e</code>, turning Box-Muller Gaussian diffusion radii into <code>NaN</code> (<code>0.0 nm</code> displacement)! Fixed by explicitly wiring Base = <code>math.e</code>.</li>
+            <li><strong>Detached Baseplate &amp; Inverted Domain 3:</strong> Confinement margin <code>36</code> bounced baseplate points inward by <code>+72 nm</code>, while <code>5MXN</code> flip negated chirality. Fixed COMs in <code>pdb_templates.blend</code> for flush <code>TssJLM &rarr; Baseplate &rarr; Hcp/Sheath</code> docking and applied proper <code>SO(3)</code> <code>M_FLIP_5MXN</code> (<code>det = +1</code>).</li>
+            <li><strong>Shared SimCache &amp; 31-Min Bake:</strong> Giving 71 objects one cache folder caused pools to load wrong meshes; per-object directories + pausing Booleans cut bake time from <strong>31 min to 38 s</strong>. Also eliminated the pinched "almond" cell profile via true curved spherocylinder sweeping.</li>
+          </ul>
+        </div>
+        <div class="fig-grid">
+          <figure onclick="openLightbox(this)">
+            <img src="docs/history/s04a_almond_curvature_bug.jpg" alt="Pre-fix almond-shaped pole pinch bug" />
+            <figcaption><code>s04a</code> (Nov 18 23:02 UTC, step 1469): Pre-fix "almond" cell pinch and pre-COM-docking layout.</figcaption>
+          </figure>
+          <figure onclick="openLightbox(this)">
+            <img src="docs/history/s04b_pdb_motor_simzone.jpg" alt="True curved Vibrio spherocylinder with 22-part polar motor and PDB templates" />
+            <figcaption><code>s04b</code> (Nov 19 00:23 UTC, step 1655): True curved cryo-ET spherocylinder, flush baseplates, 22-part polar motor v2 &amp; verified Box-Muller diffusion.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- v0.5 -->
+      <article class="milestone-card" id="m-v05" data-cats="structure blender hud">
+        <div class="milestone-head">
+          <h3>Milestone 5 &mdash; 6-Start Heavy-Atom <code>5MXN/3J9G</code> Fix (<code>0.139 nm</code> RMSD), 7-Act HUDs &amp; <code>&gt;60&times;</code> GPU Speedup</h3>
+          <div class="meta-row">
+            <span class="tag-badge">v0.5</span>
+            <span class="sha-badge">milestone</span>
+            <span class="time-badge">2026-11-19 16:48 UTC (Steps 1836&ndash;2696)</span>
+          </div>
+        </div>
+        <div class="cat-badges"><span class="cat-chip">Structural Biology</span><span class="cat-chip">Blender / GPU</span><span class="cat-chip">HUDs, PiPs &amp; Framing</span></div>
+        <p><strong>Goal:</strong> Respond to the user's biophysical audit: speed up protein diffusion realistically (<code>100&times;</code> translational slowdown / <code>1,000&times;</code> rotational slowdown), zoom in on the polar motor with 7-Act scientific HUDs (<code>hud_builders.py</code>), fix the sheath helix symmetry, spread sites evenly across <code>s &isin; [-860, +850] nm</code>, and eliminate GPU bottlenecks on Windows RTX PRO 6000 (96 GB VRAM).</p>
+        <div class="callout-bug">
+          <strong>Breakthrough Diagnosis &mdash; The 12-Start C&alpha; Sheath Artifact:</strong>
+          Sparse C&alpha;-only surface generation plus a <strong>44-residue offset</strong> between <code>label_seq_id</code> and <code>auth_seq_id</code> during <code>5MXN &rarr; 3J9G</code> Kabsch fitting (<code>RMSD = 2.724 nm</code>) visually split Domain 1/2 from Domain 3, turning the canonical 6-start sheath into an apparent <strong>12-start helix</strong> with gaps exposing Hcp inside. Rebuilding from <strong>all non-H heavy atoms</strong> with exact <code>auth_seq_id</code> Kabsch alignment dropped RMSD to <code>0.139 nm</code> and restored continuous 6-start outer ridges. Simultaneously switching Booleans to <code>MANIFOLD</code> and stripping CPU <code>RealizeInstances</code> accelerated per-frame scene evaluation from <strong>823.2 ms to 11.6&ndash;13.1 ms/frame (&gt;60&times; faster)</strong>.
+        </div>
+        <div class="fig-grid">
+          <figure onclick="openLightbox(this)">
+            <img src="docs/history/s05a_sheath_12start_vs_6start.png" alt="Comparison of 12-start C-alpha artifact vs 6-start heavy-atom sheath" />
+            <figcaption><code>s05a</code> (<code>sheath_comparison.png</code>): Heavy-atom 6-start extended <code>5MXN</code> &amp; contracted <code>3J9G</code> vs broken sparse C&alpha; / 12-start intermediate.</figcaption>
+          </figure>
+          <figure onclick="openLightbox(this)">
+            <img src="docs/history/s05b_sheath_5mxn_vs_3j9g.png" alt="Extended 5MXN vs contracted 3J9G side-by-side" />
+            <figcaption><code>s05b</code> (<code>sheath_fixed_vs_old.png</code>): Continuous 6-start helical cleft check comparing extended vs contracted heavy-atom templates.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- v0.6 -->
+      <article class="milestone-card" id="m-v06" data-cats="blender optics hud">
+        <div class="milestone-head">
+          <h3>Milestone 6 &mdash; 100% Full-3D Live Slicing (<code>Keep_Sliced_For_GI</code>) &amp; First 3D PSF Fluorescence Finale</h3>
+          <div class="meta-row">
+            <span class="tag-badge">v0.6</span>
+            <span class="sha-badge">milestone</span>
+            <span class="time-badge">2026-11-19 18:25 UTC (Steps 2700&ndash;2960)</span>
+          </div>
+        </div>
+        <div class="cat-badges"><span class="cat-chip">Blender / GPU</span><span class="cat-chip">Fluorescence &amp; Camera Noise</span><span class="cat-chip">HUDs, PiPs &amp; Framing</span></div>
+        <p><strong>Goal:</strong> Prove every organelle and rotating stator ring exists in full 360&deg; 3D (testable at arbitrary oblique cutaway angles), relocate HUD cards cleanly into open water margins away from cell edges, restore full heavy-atom mesh fidelity, and extend to <code>4,200 frames (140 s)</code> with Act 8/9 fluorescence microscopy transition.</p>
+        <p><strong>Implementation:</strong> Replaced static half-shells with a movable/rotatable <code>Cutaway_PoleToPole</code> driving <code>GN_Eval_Slice_Plane</code> + <code>Keep_Sliced_For_GI = True</code> (keeping full-3D emitters in indirect GI), replaced 14 rotating stator CPU Booleans with GPU <code>Hard_Clip_Alpha</code> (<code>6.57 fps</code> Windows GPU render), and built Blender 5.2's first dual-ViewLayer Compositor PSF pipeline (<code>HUD_Overlay</code> unblurred over AgX-calibrated green/red fluorescence).</p>
+        <div class="fig-grid">
+          <figure onclick="openLightbox(this)">
+            <img src="docs/history/s06a_oblique_full3d_slice.jpg" alt="Oblique live 3D slice proving full 360-degree geometry" />
+            <figcaption><code>s06a</code> (Nov 19 17:35 UTC): Arbitrary oblique live slice proving true 360&deg; cell walls, PG, ribosomes &amp; cytoplasmic pools.</figcaption>
+          </figure>
+          <figure onclick="openLightbox(this)">
+            <img src="docs/history/s06b_early_psf_reveal.jpg" alt="First closed-cell Act 8/9 3D PSF fluorescence reveal" />
+            <figcaption><code>s06b</code> (Nov 19 18:25 UTC): First closed-cell <code>100&times;/1.45 NA</code> Compositor PSF reveal (green sheath, red ClpV, faint membrane phase rim).</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- v0.7 -->
+      <article class="milestone-card" id="m-v07" data-cats="blender hud optics">
+        <div class="milestone-head">
+          <h3>Milestone 7 &mdash; <code>5,200</code>-Frame <code>GN_Bio_Clock</code> (<code>1&times;&rarr;5&times;</code>), 2&times;2 Grayscale Quad &amp; Pure-Python Parallel Runner</h3>
+          <div class="meta-row">
+            <span class="tag-badge">v0.7</span>
+            <span class="sha-badge">milestone</span>
+            <span class="time-badge">2026-11-19 23:43 UTC (Steps 2988&ndash;3692)</span>
+          </div>
+        </div>
+        <div class="cat-badges"><span class="cat-chip">Blender / GPU</span><span class="cat-chip">HUDs, PiPs &amp; Framing</span><span class="cat-chip">Fluorescence &amp; Camera Noise</span></div>
+        <p><strong>Goal:</strong> Extend to <code>5,200 frames</code> (<code>21</code> full-chord T6SS sites, ramping biological speed <code>1&times; &rarr; 5&times;</code> via <code>GN_Bio_Clock</code>), upgrade templates to sub-nm meshes, color OM gray and add a magenta <code>940</code>-monomer <code>Pool_TssJLM_Membrane</code>, break extruded Hcp into 4 diffusing chunks, tighten near-opaque HUD typography, and display pure-grayscale single channels (<code>Merge | VipA | TssM | ClpV</code>) in a 2&times;2 quad split-screen.</p>
+        <div class="callout-note">
+          <strong>IT Constraint &amp; Provenance Note:</strong> Corporate Windows PowerShell GPO (<code>AllSigned</code>) blocked unsigned <code>render_parallel.ps1</code>, prompting creation of pure-Python <code>scripts/render_parallel.py</code> to orchestrate 4 parallel Windows GPU Blender workers. Also note for full historical transparency: between step 3546 and step 3547, a brief side thread updated HUD opacity/typography and switched baking to single-file <code>PACKED</code> (<code>6.1 GiB</code>) + saved compressed <code>T6SS_Animation_unbaked.blend</code>; this staged commit is synced exactly to that verified post-3547 state.
+        </div>
+        <div class="fig-grid">
+          <figure onclick="openLightbox(this)">
+            <img src="docs/history/s07_quad_splitscreen.jpg" alt="Compositor 2x2 grayscale quad split-screen" />
+            <figcaption><code>s07</code> (<code>fig10a_quad_splitscreen_f4280.png</code>): Zero-geometry Compositor 2&times;2 split-screen (Merge + 3 pure grayscale channels) &amp; box-free GN corner timer.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- v0.8 -->
+      <article class="milestone-card" id="m-v08" data-cats="physics optics">
+        <div class="milestone-head">
+          <h3>Milestone 8 &mdash; Strict Copy-Number Conservation, <code>1:1</code> EXR-Calibrated Emission &amp; Kinetix 12-Bit sCMOS</h3>
+          <div class="meta-row">
+            <span class="tag-badge">v0.8</span>
+            <span class="sha-badge">milestone</span>
+            <span class="time-badge">2026-11-20 02:37 UTC (Steps 3695&ndash;4075)</span>
+          </div>
+        </div>
+        <div class="cat-badges"><span class="cat-chip">Physics &amp; Diffusion</span><span class="cat-chip">Fluorescence &amp; Camera Noise</span></div>
+        <p><strong>Goal:</strong> Answer the user's strict physical critique: enforce exact molecule conservation as subunits assemble from free pools and return after disassembly, make every identical molecule emit identically whether bound or free, compute quantitative SNR, and simulate a real Teledyne Photometrics Kinetix camera (<code>65 nm/px</code>, <code>12-bit</code> Sensitivity mode, shot + read noise).</p>
+        <div class="callout-bug">
+          <strong>Two Fundamental Quantitative Bugs Exposed &amp; Fixed:</strong>
+          <ul>
+            <li><strong>Non-Conserving Pools:</strong> Free pools previously held static counts while active structures materialized from zero. Added bit-exact <code>np.float32</code> <code>N_Free_Count</code> tail-culling and <code>after_retire</code> post-disassembly recycling across every subunit pool, plus doubled ClpV₆ occupancy (<code>10.7:1</code> VipAB:ClpV₆).</li>
+            <li><strong>100&times; Free-vs-Bound Shader Mismatch:</strong> Auditing 32-bit unclamped <code>OPEN_EXR</code> renders (since 8-bit PNGs clamp at <code>1.0</code> and pass through AgX) revealed <code>Mat_Pool_ClpV</code> had a ~100&times; lower shader yield per hexamer than bound <code>ClpV₆</code>! Recalibrated all 8 materials to uniform <code>p_vol = 0.05</code> (1:1 per subunit; exact <code>10.00&times;</code> per membrane complex) with Fiji linear LUT and widened <code>1.45 NA</code> axial PSF bands.</li>
+          </ul>
+        </div>
+        <div class="fig-grid">
+          <figure onclick="openLightbox(this)">
+            <img src="docs/history/s08_kinetix_12bit_conserved.jpg" alt="Strict copy conservation and Kinetix 12-bit sCMOS simulation" />
+            <figcaption><code>s08</code> (<code>fig10c_kinetix12b_disassembly_f5020.png</code>): Conserved free+bound signal, uniform 1:1 emission, Fiji linear LUT &amp; Kinetix 12-bit <code>65 nm</code> sCMOS readout.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- v0.9 -->
+      <article class="milestone-card" id="m-v09" data-cats="blender physics optics hud">
+        <div class="milestone-head">
+          <h3>Milestone 9 &mdash; 5-Ramp <code>GN_Bio_Clock</code> Slow-Motion, 1-Frame Fluor Contractions &amp; Option B Soft-Knee</h3>
+          <div class="meta-row">
+            <span class="tag-badge">v0.9</span>
+            <span class="sha-badge">milestone</span>
+            <span class="time-badge">2026-11-20 09:26 UTC (Steps 4078&ndash;4435)</span>
+          </div>
+        </div>
+        <div class="cat-badges"><span class="cat-chip">Blender / GPU</span><span class="cat-chip">Physics &amp; Diffusion</span><span class="cat-chip">Fluorescence &amp; Camera Noise</span><span class="cat-chip">HUDs, PiPs &amp; Framing</span></div>
+        <p><strong>Goal:</strong> Slow down structural playback <code>5&times;</code> during the polar flagellar motor close-up (<code>0.2 Hz</code>, ~7,500&times; vs in vivo) and Hero <code>Site_05</code> contraction wave (<code>75 f</code> = <code>5,000&times;</code> slowdown + <code>+15 s</code> unfolding hold) using reversible <code>5&times; SLOW MOTION</code> badges, snap late fluorescence contractions to real-time <code>1</code> frame (<code>Dur_Con = 0.01 f</code>), eliminate pure-white clipping on unpixelated <code>5&times;</code> channels, and replace the abrupt <code>65 nm</code> pixelation jump with a smooth <code>0.5 s</code> ramp.</p>
+        <p><strong>Implementation:</strong> Replaced the single ramp in <code>GN_Bio_Clock</code> with 5 <code>C&sup1;</code> cubic-Hermite ramps coupled consistently to <code>flagellar_motor_builder.py</code> and <code>&radic;Speed_Mult</code> diffusion scaling; enabled user-chosen <strong>Option B highlight soft-knee</strong> (<code>C = 0.82</code>, <code>0</code> pixels &ge; 250) relaxing back to exact <code>1.0&times;</code> linear photoelectrons during the <code>0.5 s</code> pixelation + noise ramp (<code>f = 5095..5110</code>), extending the movie to <code>6,000 frames (200.0 s)</code>.</p>
+        <div class="fig-grid">
+          <figure onclick="openLightbox(this)">
+            <img src="docs/history/s09a_hero_soliton_5000x.jpg" alt="Hero Site_05 5,000x contraction soliton wave with slow-motion badge" />
+            <figcaption><code>s09a</code> (<code>fig05_hero_contraction_wave_f2158.png</code>): Hero <code>Site_05</code> contraction soliton wave caught mid-propagation at <code>5,000&times;</code> slowdown.</figcaption>
+          </figure>
+          <figure onclick="openLightbox(this)">
+            <img src="docs/history/s09b_optB_kinetix_clean.jpg" alt="Kinetix 12-bit clean fluorescence under Option B calibration" />
+            <figcaption><code>s09b</code> (<code>fig10g_kinetix_clean_f5800.png</code>): <code>65 nm</code> Kinetix 12-bit Sensitivity imaging after smooth <code>0.5 s</code> ramp and Option B anti-saturation.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- v1.0 -->
+      <article class="milestone-card" id="m-v10" data-cats="sim optics">
+        <div class="milestone-head">
+          <h3>Milestone 10 &mdash; DeltaVision OMX Flex <code>2D-SIM</code> &amp; <code>3D-SIM</code> Pure-NumPy Reconstruction (<code>7,050 f</code>)</h3>
+          <div class="meta-row">
+            <span class="tag-badge">v1.0</span>
+            <span class="sha-badge">milestone</span>
+            <span class="time-badge">2026-11-20 14:04 UTC (Steps 4439&ndash;4775)</span>
+          </div>
+        </div>
+        <div class="cat-badges"><span class="cat-chip">Confocal, RL Deconv &amp; OMX SIM</span><span class="cat-chip">Fluorescence &amp; Camera Noise</span></div>
+        <p><strong>Goal:</strong> Append <code>35 s</code> (<code>1,050 frames</code>, <code>6001..7050</code>) simulating the lab's Cytiva/GE DeltaVision OMX Flex microscope (<code>60&times;/1.42 NA</code>, <code>80 nm</code> raw stripes &rarr; <code>40 nm</code> Wiener-filtered <code>2D-SIM</code>, single-slice <code>3D-SIM</code>, and <code>3D-SIM Z-MIP</code>) without altering or re-rendering frames <code>1..6000</code>.</p>
+        <p><strong>Implementation:</strong> Authored <code>scripts/reconstruct_sim.py</code> and <code>scripts/render_sim_worker.py</code> implementing coherent-pupil 3D vector/Born PSFs, <code>box4_mtf</code>-compensated shifted OTFs, Fourier Wiener reconstruction across 3 orientations &times; 3/5 phases, appended <code>Site_22..30</code> with frozen <code>orig_sites[:21]</code> exclusions, and vectorized initial NumPy loops when the user reported slow per-frame SIM compute.</p>
+        <div class="fig-grid">
+          <figure onclick="openLightbox(this)">
+            <img src="docs/history/s10a_omx_sim_poc_matrix.png" alt="OMX Flex SIM PoC 5-row comparison matrix" />
+            <figcaption><code>s10a</code> (<code>compare_f5960.png</code>): Proof-of-concept matrix comparing Kinetix WF, Raw 0&deg; SIM stripes, <code>2D-SIM</code>, <code>3D-SIM</code> Mid-Slice &amp; Z-MIP.</figcaption>
+          </figure>
+          <figure onclick="openLightbox(this)">
+            <img src="docs/history/s10b_omx_3dsim_v1.png" alt="OMX 3D-SIM Z-MIP 3-channel finale v1" />
+            <figcaption><code>s10b</code> (<code>omx_3dsim_mip_f6910.png</code>): First 3-channel OMX <code>3D-SIM Z-MIP</code> showing sub-diffraction hollow <code>TssM</code> envelope rim and assembled foci.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- v1.1 -->
+      <article class="milestone-card" id="m-v11" data-cats="optics physics sim">
+        <div class="milestone-head">
+          <h3>Milestone 11 &mdash; Real <code>1 Hz</code> Camera Cadence, <code>20 ms</code> vs <code>100 ms</code> Kinetix Walks &amp; <code>pco.edge 4.2</code> OMX</h3>
+          <div class="meta-row">
+            <span class="tag-badge">v1.1</span>
+            <span class="sha-badge">milestone</span>
+            <span class="time-badge">2026-11-20 20:18 UTC (Steps 4783&ndash;4995)</span>
+          </div>
+        </div>
+        <div class="cat-badges"><span class="cat-chip">Fluorescence &amp; Camera Noise</span><span class="cat-chip">Physics &amp; Diffusion</span><span class="cat-chip">Confocal, RL Deconv &amp; OMX SIM</span></div>
+        <p><strong>Goal:</strong> Clarify and align every time-lapse exposure interval physically (also fixing polar flagellar CW/CCW rotation convention after user audit): acquire simulated exposures at real <code>1 Hz</code> biological intervals held for <code>6</code> video frames (yielding exact <code>5&times;</code> playback at <code>30 fps</code>), integrate true cytoplasmic/membrane diffusion walks over the exposure duration, contrast noisy <code>20 ms</code> (~12% well) vs higher-SNR <code>100 ms</code> Kinetix exposures, and model OMX's real <code>pco.edge 4.2</code> camera (<code>10 ms</code>, <code>0.8&ndash;1.3 e⁻</code> read noise).</p>
+        <p><strong>Implementation:</strong> Created <code>scripts/render_kinetix_worker.py</code> to step diffusing monomer pools across physical sub-exposures (<code>3</code> sub-steps for <code>20 ms</code>; <code>15</code> sub-steps for <code>100 ms</code>) rather than freezing a single snapshot, visually demonstrating both shot-noise reduction and diffusive motion blurring at longer exposures.</p>
+        <div class="fig-grid">
+          <figure onclick="openLightbox(this)">
+            <img src="docs/history/s11_kinetix_20ms_vs_100ms.png" alt="Side-by-side 20 ms vs 100 ms 1 Hz Kinetix comparison" />
+            <figcaption><code>s11</code> (<code>kinetix_20ms_vs_100ms_f5800.png</code>): Direct comparison at <code>1 Hz</code> cadence &mdash; noisy photon-starved <code>20 ms</code> (left) vs smooth diffusive <code>100 ms</code> (right).</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- v4.0 -->
+      <article class="milestone-card" id="m-v40" data-cats="structure physics blender optics sim hud">
+        <div class="milestone-head">
+          <h3>Milestone 12 &mdash; Full <code>TssJ₁₅L₁₀M₁₀</code> &amp; <code>TagX</code> PG Cleavage, 8 Rotating PiPs, 5-Ch Confocal+RL &amp; 9-Slice SIM</h3>
+          <div class="meta-row">
+            <span class="tag-badge">v4.0</span>
+            <span class="sha-badge">milestone</span>
+            <span class="time-badge">2026-11-22 01:22 UTC (Steps 4996&ndash;6231)</span>
+          </div>
+        </div>
+        <div class="cat-badges">
+          <span class="cat-chip">Structural Biology</span>
+          <span class="cat-chip">Physics &amp; Diffusion</span>
+          <span class="cat-chip">Confocal, RL Deconv &amp; OMX SIM</span>
+          <span class="cat-chip">HUDs, PiPs &amp; Framing</span>
+        </div>
+        <p><strong>Goal:</strong> Execute the comprehensive v4 structural + optical overhaul requested in turns 75&ndash;78: assemble the full membrane complex, add dynamic <code>TagX-like</code> PG hole cleavage, add rotating 3D molecular legend PiPs, rename sheaths to <code>TssB/TssC/TssBC</code>, fix Act 4/6/8/10 camera choreography, upgrade fluorescence to <strong>5 conserved Lin et al. (2019) channels</strong> (adding <code>TssG</code> &amp; <code>TssA</code>), integrate CrestOptics spinning-disk confocal + 3D deconvolution, double OMX Raw stripe holds, enforce realistic <code>PHI_0</code> with zero free-vs-bound cheats, and guarantee &ge;2 in-focus mid-plane <code>TssM</code> foci per modality.</p>
+        <div class="callout-bug">
+          <strong>v4 Deep Scientific &amp; Optical Breakthroughs:</strong>
+          <ul>
+            <li><strong>Complete <code>TssJ₁₅L₁₀M₁₀</code> &amp; Dynamic <code>5.5 nm</code> PG Portal:</strong> Grafted cryo-EM <code>6IXH</code> with AlphaFold <code>Q9KN45</code> (<code>TssM</code>) + <code>Q9KN50</code> (<code>TssL</code>) into the <code>~1.71 MDa</code> spanning assembly; added a high-res <code>5.5 nm</code> cryo-ET PG patch at Hero <code>Site_08</code> carved live (<code>1.0 &rarr; 11.1 nm</code> radius) by IM-anchored <code>TagX-like</code> peptidase (AlphaFold <code>Q6F913</code>).</li>
+            <li><strong>Why <code>TssA</code> Had False Dots (Diffusive Oligomer Fix):</strong> Modeling free <code>TssA</code> as isolated slow points over <code>100 ms</code> left artificial cytosolic speckles. Grouping cytosolic pools into true hydrodynamic oligomers (<code>TssA₁₂</code> @ <code>1.78 &mu;m&sup2;/s</code>, <code>ClpV₆</code> @ <code>1.40 &mu;m&sup2;/s</code>) integrated over continuous Brownian walks produced authentic smooth haze (<code>max/med = 1.30&ndash;1.81&times;</code>).</li>
+            <li><strong>Eliminating the 3D-SIM <code>TssM</code> Double-Ring Artifact:</strong> On the old 7-slice (<code>&plusmn;375 nm</code>) grid, the <code>392.5 nm</code> curved membrane cylinder clipped Z boundaries and wrapped vertically, creating an illusory inner ring! Expanding OMX <code>3D-SIM</code> to <strong>9 slices (<code>&plusmn;500 nm</code>)</strong> gave clean hollow membrane rims (<code>interior/rim = 0.0379</code>, <code>center = 0.0000</code>).</li>
+            <li><strong>Unified Pure-NumPy 5-Channel Pipeline:</strong> Moved ALL fluorescence (<code>4305..7250</code>, <code>42</code> sites, <code>PHI_0 = 1.20 e⁻/FP/20 ms</code>, <code>sfGFP 515 nm</code> vs <code>mScarlet 610 nm</code>) into pure-NumPy <code>simulate_fluor_physics.py</code> + <code>simulate_confocal.py</code> + <code>reconstruct_sim.py</code> + <code>render_fluor_v4_worker.py</code>, eliminating Blender GPU EEVEE/compositor approximations cleanly!</li>
+          </ul>
+        </div>
+        <div class="fig-grid">
+          <figure onclick="openLightbox(this)">
+            <img src="docs/history/s12a_v4_tssjlm_tagx.jpg" alt="v4 full TssJ15L10M10 complex and TagX peptidoglycan hydrolase anatomy" />
+            <figcaption><code>s12a</code> (<code>v4_fig00_tssjlm_tagx_anatomy.png</code>): Complete <code>6IXH + AlphaFold Q9KN45/Q9KN50</code> <code>TssJ₁₅L₁₀M₁₀</code> complex alongside IM-anchored <code>TagX-like</code> hydrolase (<code>Q6F913</code>) and cleaved <code>5.5 nm</code> PG.</figcaption>
+          </figure>
+          <figure onclick="openLightbox(this)">
+            <img src="docs/images/v4_fig04a_act4_tagx_pg_f1505.png" alt="Act 4 ultra-close TagX PG cleavage with rotating 3D PiP" />
+            <figcaption><code>v4_fig04a</code>: Act 4 stepwise <code>155 nm</code> close-up &mdash; <code>TagX</code> cleaving the <code>5.5 nm</code> PG mesh with rotating 3D legend PiP.</figcaption>
+          </figure>
+          <figure onclick="openLightbox(this)">
+            <img src="docs/images/v4_fig08_wf_20ms_f4880.png" alt="v4 5-channel Kinetix 12-bit Widefield 20 ms" />
+            <figcaption><code>v4_fig08</code>: <code>3&times;2</code> 5-channel pure-NumPy Kinetix Widefield <code>20 ms</code> (<code>12%</code> well capacity, shot noise visible across conserved pools).</figcaption>
+          </figure>
+          <figure onclick="openLightbox(this)">
+            <img src="docs/images/v4_fig11_confocal_deconv_f5900.png" alt="v4 CrestOptics spinning-disk confocal + 5-slice 3D RL deconvolution" />
+            <figcaption><code>v4_fig11</code>: CrestOptics <code>16-bit</code> Spinning-Disk Confocal + 5-slice 3D Richardson&ndash;Lucy TV Deconvolution resolving in-focus mid-plane <code>TssM</code> foci.</figcaption>
+          </figure>
+          <figure onclick="openLightbox(this)">
+            <img src="docs/history/s12b_v4_9slice_3dsim.png" alt="v4 9-slice OMX Flex 3D-SIM Z-MIP finale" />
+            <figcaption><code>s12b</code> (<code>v4_fig15_omx_3dsim_mip_f7140.png</code>): Final 5-channel 9-slice OMX Flex <code>3D-SIM Z-MIP</code> with zero inner-ring artifact &amp; conserved Lin et al. copy counts.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- v4.1 -->
+      <article class="milestone-card" id="m-v41" data-cats="blender structure optics hud">
+        <div class="milestone-head">
+          <h3>Milestone 13 &mdash; Dual-Engine Cycles Option 3 Look-Dev, Bundled Fonts, <code>~34 nm</code> PG Cleavage &amp; v5 Roadmap</h3>
+          <div class="meta-row">
+            <span class="tag-badge">v4.1</span>
+            <span class="sha-badge">milestone</span>
+            <span class="time-badge">2026-11-22 17:00 UTC</span>
+          </div>
+        </div>
+        <div class="cat-badges">
+          <span class="cat-chip">Blender / GPU</span>
+          <span class="cat-chip">Structural Biology</span>
+          <span class="cat-chip">Fluorescence &amp; Camera Noise</span>
+          <span class="cat-chip">HUDs, PiPs &amp; Framing</span>
+        </div>
+        <p><strong>Goal:</strong> Add optional Cycles path tracing cleanly without altering downstream fluorescence calibration, enlarge Act 4 portal clearance and Act 4 transparency, fix Windows vs. Linux Unicode font drift on PiPs, and raise widefield photon yield toward realistic 12-bit Kinetix fill.</p>
+        <p><strong>Implementation:</strong> Authored <code>scripts/cycles_lookdev_override.py</code> to switch <code>1..3420</code> to GPU Cycles OptiX/CUDA + OpenImageDenoise followed by a <code>30</code>-frame cosine cross-fade seam back to calibrated EEVEE; widened Act 4 PG cleavage to <code>min_r: 1.0 &rarr; 16.3 nm</code> (<code>~34 nm</code> portal) with <code>1.0 s</code> membrane-complex initiation; bundled <code>DejaVuSans</code> fonts inside <code>data/fonts/</code> for identical PiP subscripts across OSes; updated <code>PHI_0 = 1.50 e⁻ / FP / 20 ms</code> (~<code>85%</code> 100 ms well); and captured next-generation biological &amp; pipeline goals in <code>FUTURE_PLAN_V5.md</code>.</p>
+      </article>
+
+      <!-- v4.2 -->
+      <article class="milestone-card" id="m-v42" data-cats="optics sim blender hud physics">
+        <div class="milestone-head">
+          <h3>Milestone 14 &mdash; <code>1.49 NA</code> TIRF &amp; <code>2D TIRF-SIM</code>, Large-Cell NumPy PSF, <code>RTHigh</code> Bokeh + <code>4K</code> &amp; Overnight Runner</h3>
+          <div class="meta-row">
+            <span class="tag-badge">v4.2</span>
+            <span class="sha-badge">milestone</span>
+            <span class="time-badge">2026-11-23 01:30 UTC</span>
+          </div>
+        </div>
+        <div class="cat-badges">
+          <span class="cat-chip">Fluorescence &amp; Camera Noise</span>
+          <span class="cat-chip">Confocal, RL Deconv &amp; OMX SIM</span>
+          <span class="cat-chip">Blender / GPU</span>
+          <span class="cat-chip">HUDs, PiPs &amp; Framing</span>
+        </div>
+        <p><strong>Goal:</strong> Add evanescent-wave TIRF (<code>100 / 500 ms</code>) and <code>2D TIRF-SIM</code> (<code>9&times;25 / 9&times;100 ms</code> @ <code>32.5 nm/px</code>), replace the Act 8/9 transition with a seamless full-frame pure-NumPy PSF shrink into the <code>3&times;2</code> layout, support native <code>4K</code> (`3840&times;2160`), introduce tiered <code>EEVEE / RTLow / RTMed / RTHigh</code> presets plus an unattended overnight batch script (<code>render_overnight_all.py</code>), and polish every HUD, PiP, scale bar, and copyright badge.</p>
+        <div class="callout-bug">
+          <strong>Three Key Diagnostic Fixes in v4.2:</strong>
+          <ul>
+            <li><strong>Baseplate PiP Framing (<code>2.67&times;</code> Scale Fix):</strong> Uninitialized <code>depsgraph</code> bounds in <code>_build_complex_hierarchy()</code> caused <code>pip_05_baseplate</code> to frame at empty margin before object transforms updated; inserting <code>depsgraph.update()</code> before bounding-sphere projection centered and enlarged the complex <code>2.67&times;</code> (<code>r_bound = 18.34 nm</code>).</li>
+            <li><strong>Razor-Sharp HUDs Under Heavy Optical Bokeh (<code>Scene_HUD</code>):</strong> Applying <code>f/1.4</code> optical DOF directly to the main camera blurred HUD cards and copyright text; moving <code>Annotations_HUD*</code> into an isolated zero-DOF EEVEE <code>Scene_HUD</code> synced via <code>frame_change_pre</code> and <code>render_pre</code> handlers keeps HUD vector typography razor-sharp over heavy foreground/background bokeh.</li>
+            <li><strong>Why Cycles Motion Blur Was Removed from <code>RTHigh</code>:</strong> Visual inspection of test renders caught cyan and green spiderweb streaks across ejected <code>Hcp</code> hexamers and cytoplasmic pools; because Cycles pairs Geometry Nodes instances by array index across subframes, instances culled or recycled by <code>Cutaway_PoleToPole</code> shift indices and streak across hundreds of nanometers. Removing motion blur eliminated 100% of streaks and accelerated per-frame Cycles rendering.</li>
+          </ul>
+        </div>
+        <div class="fig-grid">
+          <figure onclick="openLightbox(this)">
+            <img src="docs/images/v42_fig16_rthigh_motor_f550.png" alt="v4.2 RTHigh polar flagellum with optical bokeh, smooth surfaces, and sharp HUD" />
+            <figcaption><code>v42_fig16</code> (<code>f = 550</code>): <code>RTHigh</code> Cycles look-dev with all-molecule <code>SUBSURF</code>, Random Walk SSS, optical bokeh, zero streaks, and crisp <code>Polar Flagellum</code> + copyright HUD.</figcaption>
+          </figure>
+          <figure onclick="openLightbox(this)">
+            <img src="docs/images/v42_fig17_rthigh_contraction_f2350.png" alt="v4.2 RTHigh sheath contraction with clean Hcp bokeh and raised HUD_04" />
+            <figcaption><code>v42_fig17</code> (<code>f = 2350</code>): Clean <code>RTHigh</code> contraction frame showing clean out-of-focus <code>Hcp</code> bokeh (motion-blur streaks eliminated) and raised <code>HUD_04</code>.</figcaption>
+          </figure>
+          <figure onclick="openLightbox(this)">
+            <img src="docs/images/v42_fig18_fluor_method_f3405.png" alt="v4.2 redesigned 5-channel method HUD_05A" />
+            <figcaption><code>v42_fig18</code> (<code>f = 3405</code>): Redesigned <code>HUD_05A</code> with single-line subtitle, channel-colored complexes (<code>TssB, ClpV, TssG₆, TssM₁₀, TssA₁₂</code>), white monomer counts, and persistent copyright badge.</figcaption>
+          </figure>
+          <figure onclick="openLightbox(this)">
+            <img src="docs/images/v42_fig19_tirfsim_100ms_f7580.png" alt="v4.2 2D TIRF-SIM 9x100 ms finale" />
+            <figcaption><code>v42_fig19</code> (<code>f = 7580</code>): Pure-NumPy <code>2D TIRF-SIM</code> (<code>9&times;100 ms, 1.49 NA, 32.5 nm/px</code>) isolating coverslip-proximal assemblies with consistent <code>200 nm</code> scalebar and darker non-merged <code>TssG</code> bar.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- v4.3 -->
+      <article class="milestone-card" id="m-v43" data-cats="blender hud optics">
+        <div class="milestone-head">
+          <h3>Milestone 15 &mdash; Windows Crash Fix, Metric <code>k=0.013</code> DOF, <code>RTLow</code> <code>48</code>s, <code>EEVEE_HQ</code> &amp; Split Workers</h3>
+          <div class="meta-row">
+            <span class="tag-badge">v4.3</span>
+            <span class="sha-badge">milestone</span>
+            <span class="time-badge">2026-11-24 08:20 UTC</span>
+          </div>
+        </div>
+        <div class="cat-badges">
+          <span class="cat-chip">Blender / GPU</span>
+          <span class="cat-chip">HUDs, PiPs &amp; Framing</span>
+        </div>
+        <p><strong>Goal:</strong> Resolve the Windows 11 <code>RTMed</code>/<code>RTHigh</code> animation crash before frame 1, recalibrate <code>RTHigh</code> thin-lens DOF bokeh for <code>1 BU = 1 nm</code> metric coordinates, eliminate <code>RTLow</code> Cycles denoiser flicker, introduce smoothed <code>EEVEE_HQ</code> without disturbing standard <code>EEVEE</code>, and split worker pools independently across EEVEE, Cycles, and pure-NumPy fluorescence.</p>
+        <div class="callout-bug">
+          <strong>Three Key Diagnostic Root Fixes in v4.3:</strong>
+          <ul>
+            <li><strong>Windows <code>BKE_view_layer_copy_data</code> (<code>0xC0000005</code>) Crash Fix:</strong> Inspection of <code>T6SS_Animation.crash.txt</code> showed <code>setup_isolated_eevee_hud_scene()</code> created <code>Scene_HUD</code> with an unsynced view layer (<code>0</code> bases), segfaulting Windows <code>RE_RenderAnim</code> before frame 1 on both <code>RTMed</code> and <code>RTHigh</code>. Gated <code>Scene_HUD</code> creation strictly on <code>enable_dof</code> and explicitly updated every scene's view layers, frame, and depsgraph immediately upon creation.</li>
+            <li><strong>Metric-Scale Thin-Lens DOF Calibration (<code>DOF_BASE_K = 0.013</code>):</strong> Because <code>scene.unit_settings.scale_length = 1e-9</code> (<code>1 BU = 1 nm</code>) while <code>Camera_Narrative</code> uses <code>lens = 45.0 mm</code>, Cycles computes aperture radius directly in nm (<code>R_ap = 0.0225 / aperture_fstop</code>), making nominal <code>f/1.4</code> only <code>0.016 nm</code> (<code>&lt; 0.2 px</code> blur). Calibrated <code>configure_cinematic_dof()</code> across a 4-tier angular-aperture sweep to <code>k = 0.013</code> (midpoint between subtle <code>0.008</code> and balanced <code>0.018</code>, <code>aperture_fstop = 0.0225 / (k_eff * focus_distance)</code>), smoothly fading to <code>f/16.0</code> by frame <code>3380</code> before the Cycles&rarr;EEVEE seam.</li>
+            <li><strong><code>RTLow</code> Flicker Bump (<code>16 &rarr; 48</code>s), <code>EEVEE_HQ</code> Preset &amp; Independent Worker Pools:</strong> Tripled <code>RTLow</code> Cycles samples (<code>48</code>s, <code>adaptive=0.025</code>, bounces <code>4/2/2/3/T24</code>, <code>8</code>s AO, <code>32</code>s PiPs); added <code>EEVEE_HQ</code> applying in-memory <code>high</code> <code>SUBSURF</code> across both main templates (<code>13</code> heroes + Ribosome lvl <code>2</code>, <code>15</code> pool lvl <code>1</code>) and lvl-<code>2</code> 3D PiPs while keeping standard <code>EEVEE</code> untouched; and added independent <code>--eevee-workers</code>, <code>--cycles-workers</code>, and <code>--fluor-workers</code> across all 14 batch call sites plus all 10 jobs in <code>render_overnight_all.py</code>.</li>
+          </ul>
+        </div>
+        <div class="fig-grid">
+          <figure onclick="openLightbox(this)">
+            <img src="docs/images/v43_fig20_eevee_hq_portal_f1590.png" alt="v4.3 EEVEE_HQ smoothed TssJLM portal at frame 1590" />
+            <figcaption><code>v43_fig20</code> (<code>f = 1590</code>): Native <code>EEVEE_HQ</code> (<code>24</code>s) with in-memory Catmull-Clark <code>SUBSURF</code> eliminating polygonal faceting across <code>TssJLM</code>, <code>TagX</code>, <code>TssBC</code>, and <code>70S</code> ribosomes.</figcaption>
+          </figure>
+            <figure onclick="openLightbox(this)">
+            <img src="docs/images/v43_fig21_rthigh_k013_portal_f1590.png" alt="v4.3 RTHigh calibrated k=0.013 optical DOF bokeh at frame 1590" />
+            <figcaption><code>v43_fig21</code> (<code>f = 1590</code>): Cycles <code>RTHigh</code> with calibrated <code>k = 0.013</code> thin-lens bokeh (<code>f/0.008097</code> in <code>1 nm = 1 BU</code>), crisp portal focus, and automatic <code>Scene_HUD</code> handler sync.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- v4.4 -->
+      <article class="milestone-card" id="m-v44" data-cats="blender optics hud">
+        <div class="milestone-head">
+          <h3>Milestone 16 &mdash; Tile 0 <code>3D model</code> Crossfade, Orange <code>TssG</code> Pill &amp; Calm Narration Subtitles</h3>
+          <div class="meta-row">
+            <span class="tag-badge">v4.4</span>
+            <span class="sha-badge">milestone</span>
+            <span class="time-badge">2026-11-25 11:45 UTC</span>
+          </div>
+        </div>
+        <div class="cat-badges">
+          <span class="cat-chip">Blender / GPU</span>
+          <span class="cat-chip">Fluorescence &amp; Camera Noise</span>
+          <span class="cat-chip">HUDs, PiPs &amp; Framing</span>
+        </div>
+        <p><strong>Goal:</strong> Bake the translucent-IM <code>3D model</code> Tile 0 transition cleanly into the main movie pipeline with consistent orange <code>TssG</code> branding, and add relaxed-pace subtitles and narration scripts tailored for two distinct audiences.</p>
+        <div class="callout-note">
+          <strong>Key Additions in v4.4:</strong>
+          <ul>
+            <li><strong>Production Tile 0 <code>&ldquo;3D model&rdquo;</code> Crossfade (<code>f = 3960..3990</code>) &amp; Orange <code>TssG</code> Label:</strong> Added <code>scripts/render_model3d_tile_worker.py</code> rendering semi-transparent distal <code>Inner_Plasma_Membrane</code> (<code>Y &ge; 0</code>) with uniform directional <code>SUN</code> shadows and Y-depth attenuation; updated <code>scripts/render_fluor_v4_worker.py</code>, <code>scripts/render_fluor_hud_assets.py</code>, <code>data/fluor_hud_assets*.npz</code>, and <code>scripts/render_parallel.py</code> (<code>--tile0-mode {model3d,merge}</code>) for a smooth <code>1.0 s</code> <code>Merge &rarr; 3D model</code> crossfade plus orange <code>TssG</code> (<code>#FF7A00</code>) HUD pills.</li>
+            <li><strong>Dual-Audience Calm Narration &amp; Subtitles (<code>subtitles/</code>):</strong> Timing-verified <code>.srt</code> subtitles and <code>_VO.txt</code> scripts tuned for unhurried delivery (~115&ndash;118 active WPM, 53&ndash;56 s natural breathing pauses) in both High-School (<code>394</code> words) and 3rd-Year BSc (<code>390</code> words) editions.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- v4.5 -->
+      <article class="milestone-card" id="m-v45" data-cats="blender structure">
+        <div class="milestone-head">
+          <h3>Milestone 17 &mdash; Dedicated <code>AGENTS.md</code> Specifications &amp; Repository Hygiene</h3>
+          <div class="meta-row">
+            <span class="tag-badge">v4.5</span>
+            <span class="sha-badge">milestone</span>
+            <span class="time-badge">2026-11-30 20:05 UTC</span>
+          </div>
+        </div>
+        <div class="cat-badges">
+          <span class="cat-chip">Blender / GPU</span>
+          <span class="cat-chip">Structural Biology</span>
+        </div>
+        <p><strong>Goal:</strong> Establish clear repository scope, reproducible engineering invariants, and dedicated AI coding agent documentation for the Blender + NumPy movie pipeline.</p>
+        <div class="callout-note">
+          <strong>Updates in v4.5:</strong>
+          <ul>
+            <li><strong>Repository Agent Instructions (<a href="AGENTS.md"><code>AGENTS.md</code></a>):</strong> Documented metric <code>1 BU = 1 nm</code> invariants, heavy-atom 6-start sheath symmetry, calibrated <code>DOF_BASE_K = 0.013</code>, Windows <code>Scene_HUD</code> sync, WSL2 + Windows hybrid execution rules, and offline verification checks.</li>
+            <li><strong>Clean Scope &amp; Portals:</strong> Streamlined the repository strictly to the 3D molecular modeling and virtual live-cell microscopy movie pipeline, updating <code>README.md</code>, <code>index.html</code>, and this chronicle with zero dangling links.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- v5.0 -->
+      <article class="milestone-card" id="m-v50" data-cats="blender structure physics optics hud">
+        <div class="milestone-head">
+          <h3>Milestone 18 (Current Release) &mdash; Unified Monorepo, Blender <code>5.3</code>, <code>EEVEE_Cinema</code> Dual-GPU, New Year 2027 &amp; sciCORE HPC</h3>
+          <div class="meta-row">
+            <span class="tag-badge">v5.0</span>
+            <span class="sha-badge">release</span>
+            <span class="time-badge">2026-12-31</span>
+          </div>
+        </div>
+        <div class="cat-badges">
+          <span class="cat-chip">Blender / GPU</span>
+          <span class="cat-chip">Structural Biology</span>
+          <span class="cat-chip">Physics &amp; Diffusion</span>
+          <span class="cat-chip">HUDs, PiPs &amp; Framing</span>
+        </div>
+        <p><strong>Goal:</strong> Consolidate the <strong>Full</strong>, <strong>Short</strong> (flagellum-free), and <strong>New Year 2027</strong> animations into a single clean, zero-duplication Blender <code>5.3.0</code> repository with dual-GPU Vulkan <code>EEVEE_Cinema</code> rendering, uniform PG &amp; Act 8 fixes, realistic SFX/GIF tooling, and production sciCORE HPC SLURM templates.</p>
+        <div class="callout-note">
+          <strong>Key Highlights in v5.0:</strong>
+          <ul>
+            <li><strong>Unified <code>--variant {full,short}</code> Pipeline:</strong> Shared <code>scripts/</code> and <code>data/</code> drive both Full (<code>1..7700</code>) and Short (<code>765..7700</code>, closed-pole patch via <code>animations/short/patch_short_no_flagellum.py</code>, Option 2 DOF &amp; aligned PiP windows).</li>
+            <li><strong><code>EEVEE_Cinema</code> &amp; Dual-GPU Vulkan Pinning:</strong> Added <code>EEVEE_Cinema</code> (<code>32</code>s, fast RT, DOF bokeh, EEVEE-matched PiPs) and <code>EEVEE_CinemaUltra</code> (<code>64</code>s, full RT, <code>12</code>s AO) — 7 presets total (<code>14</code> overnight jobs) with automatic Blender 5.3 Vulkan multi-GPU worker pinning (<code>--eevee-workers 4</code>).</li>
+            <li><strong>PG Continuity, <code>EXACT</code> Liner &amp; <code>Act8_Liner_Fade v1</code>:</strong> Fixed dark cutaway caps (<code>Cytoplasmic_Lining</code> Boolean &rarr; <code>EXACT</code>), prevented <code>TssJLM</code> pop-in (<code>Keep_Assembled_Rim = 1.0</code>), kept uniform <code>~5.5 nm</code> PG continuity around poles and portal, and eliminated Act 8 bright edge flashes (<code>Act8_Liner_Fade v1</code>).</li>
+            <li><strong>New Year 2027 Fireworks Edition (<code>animations/newyear_2027/</code>):</strong> Cache-free <code>6.4 MB</code> <code>T6SS_NewYear_2027.blend</code> featuring 10 dorsal assemblies firing two staggered waves with dark Cycles sky, <code>v2</code> color-matched sheath flashes, <code>+1.0 s</code> willow cascade, pure-NumPy 48 kHz SFX synthesizer (<code>v1/v2/v3</code>), VSE audio muxer, and roundtrip-verified GIF89a encoder (<code>preview_2027_400p.gif</code>).</li>
+            <li><strong>sciCORE HPC SLURM Templates (<code>hpc/</code>):</strong> <code>16&times; RTX 4090</code> array + finalize jobs cut 4K <code>RTHigh</code> wall time from <code>~12 h</code> (local 2&times; RTX PRO 6000) to <code>~1 h 25 m</code> + <code>~15 m</code> finalize, with <code>--mem=64G</code> OOM protection, QoS notes, and safe resume. Documented alongside all Windows workflows in <a href="docs/RENDERING_GUIDE.md"><code>docs/RENDERING_GUIDE.md</code></a>.</li>
+          </ul>
+        </div>
+        <div class="fig-grid">
+          <figure onclick="openLightbox(this)">
+            <img src="docs/images/v50_fig22_eevee_cinema_portal_f1590.png" alt="EEVEE_Cinema TssJLM portal at frame 1590" />
+            <figcaption><code>v50_fig22</code> (<code>f = 1590</code>): <code>EEVEE_Cinema</code> with uniform PG, <code>TagX</code>, <code>TssJ₁₅L₁₀M₁₀</code> portal, DOF bokeh, and EEVEE-matched PiP.</figcaption>
+          </figure>
+          <figure onclick="openLightbox(this)">
+            <img src="docs/images/v50_fig23_eevee_cinema_contraction_f2350.png" alt="EEVEE_Cinema contracted sheaths and ClpV6 unfolding at frame 2350" />
+            <figcaption><code>v50_fig23</code> (<code>f = 2350</code>): <code>EEVEE_Cinema</code> contracted sheaths, <code>ClpV₆</code> unfolding, raised <code>HUD_04</code>, and EEVEE-matched PiP.</figcaption>
+          </figure>
+          <figure onclick="openLightbox(this)">
+            <img src="docs/images/v50_fig24_newyear_2027_firing_v2_f346.png" alt="New Year 2027 Wave 2 v2 sheath flashes at frame 346" />
+            <figcaption><code>v50_fig24</code> (<code>f = 346</code>): New Year 2027 dark Cycles sky with Wave 2 yellow/cyan <code>v2</code> color-matched sheath fuse flashes illuminating cytoplasm.</figcaption>
+          </figure>
+          <figure onclick="openLightbox(this)">
+            <img src="docs/images/v50_fig25_newyear_2027_finale_f630.png" alt="New Year 2027 finale at frame 630" />
+            <figcaption><code>v50_fig25</code> (<code>f = 630</code>): <code>"HAPPY NEW YEAR"</code>, <code>"2027"</code>, <code>"Best wishes from the Basler Lab!"</code> above disassembling sheaths.</figcaption>
+          </figure>
+          <figure onclick="openLightbox(this)">
+            <img src="animations/short/preview_t6ss_short_480p.gif" alt="Short T6SS 27-frame 480p animated preview GIF" />
+            <figcaption><code>preview_t6ss_short_480p.gif</code>: 27-frame (<code>854&times;480</code>, <code>25.1 s</code>, <code>4.00 MiB</code>) Short T6SS + 5-channel microscopy preview loop.</figcaption>
+          </figure>
+          <figure onclick="openLightbox(this)">
+            <img src="animations/newyear_2027/preview_2027_400p.gif" alt="New Year 2027 15-frame animated preview GIF" />
+            <figcaption><code>preview_2027_400p.gif</code>: 15-frame (<code>712&times;400</code>, <code>0.75 MB</code>) chronological animated preview loop.</figcaption>
+          </figure>
+        </div>
+      </article>
+    </section>
+
+    <section id="sec-git">
+      <h2>Public Release Snapshot &amp; GitHub Pages</h2>
+      <p>
+        This public repository is published as a clean single-commit <strong><code>v5.0</code></strong> snapshot; multi-gigabyte baked scenes, caches, renders, and movies (<code>T6SS_Animation.blend</code>, <code>animations/short/T6SS_Animation_Short.blend</code>, <code>*.blend1</code>, <code>*.mp4</code>, <code>*.wav</code>, <code>renders/</code>, <code>*_Standalone.html</code>) and regenerable binaries are excluded via <code>.gitignore</code>. All 18 historical development milestones (<code>v0.1 &rarr; v5.0</code>) are preserved visually above.
+      </p>
+      <pre>
+# Inspect the clean v5.0 release tag
+cd /path/to/T6SS-3D-Animation
+git log --oneline --decorate
+git tag -l -n1
+      </pre>
+      <div class="callout-note">
+        <strong>GitHub Pages Ready:</strong> Enable <strong>Settings &rarr; Pages &rarr; Deploy from branch <code>main</code> / <code>(root)</code></strong> to host <code>index.html</code>, this interactive <code>Development_History.html</code> chronicle, and <code>T6SS_Technical_Report.html</code> directly on the web with zero broken links.
+      </div>
+    </section>
+
+    <section id="sec-attr">
+      <h2>Database &amp; Scientific Attribution Notices</h2>
+      <ul>
+        <li><strong>RCSB Protein Data Bank:</strong> Experimental macromolecular coordinates (<code>5MXN, 3J9G, 6IXH, 6GIY, 4MTK, 4JIV, 6DJU, 4UQX, 6HS5, 4YBB, 8Z60, 8Z5N, 8Z5V, 8UOX, 8BRD, 8ZYV, 9GO6, 9N8M</code>) retrieved from <a href="https://www.rcsb.org/" target="_blank">RCSB PDB</a> under the <a href="https://www.rcsb.org/pages/usage-policy" target="_blank">RCSB PDB Usage Policy</a> (CC0 1.0 Public Domain Dedication).</li>
+        <li><strong>AlphaFold Protein Structure Database:</strong> Predicted models (<code>Q9KN45</code> TssM, <code>Q9KN50</code> TssL, <code>Q9KN52</code> TssJ reference model, <code>Q6F913</code> TagX) retrieved from <a href="https://alphafold.ebi.ac.uk/" target="_blank">AlphaFold DB</a> (EMBL-EBI / Google DeepMind, CC BY 4.0); verify individual model usage terms at <a href="https://alphafold.ebi.ac.uk/" target="_blank">alphafold.ebi.ac.uk</a>.</li>
+        <li><strong>UniProt Knowledgebase:</strong> Sequence &amp; locus mappings from <a href="https://www.uniprot.org/" target="_blank">UniProt</a> (<a href="https://www.uniprot.org/help/license" target="_blank">CC BY 4.0</a>).</li>
+        <li><strong>Europe PMC Literature:</strong> Proteomic &amp; biophysical references (including Lin et al. 2019 <em>Nat. Commun.</em> 10:2584, <code>PMC6565705</code>, CC BY 4.0; Wang et al. 2017; Kudryashev et al. 2015; Rapisarda et al. 2019; Gan et al. 2008; Bellotto et al. 2022; Dey et al. 2006; Gustafsson et al. 2008) queried via <a href="https://europepmc.org/" target="_blank">Europe PMC</a>.</li>
+      </ul>
+    </section>
+
+    <footer style="margin-top:32px;padding:18px 16px 8px;border-top:1px solid #25344d;text-align:center;color:#93a6c2;font-size:12.5px;line-height:1.6;">
+      <div>Developed with Google Antigravity by Marek Basler &mdash; <a href="https://www.biozentrum.unibas.ch/basler" target="_blank" rel="noopener">Biozentrum, University of Basel</a></div>
+      <div>Code &amp; documentation licensed under the <a href="LICENSE">MIT License</a>.</div>
+    </footer>
+  </main>
+</div>
+
+<div id="lightbox" onclick="if (event.target === this) closeLightbox()">
+  <img id="lb-img" src="" alt="" />
+  <div id="lb-cap"></div>
+</div>
+
+<script>
+function openLightbox(fig) {
+  const img = fig.querySelector('img');
+  const cap = fig.querySelector('figcaption');
+  if (!img) return;
+  document.getElementById('lb-img').src = img.src;
+  document.getElementById('lb-img').alt = img.alt;
+  document.getElementById('lb-cap').innerHTML = cap ? cap.innerHTML : img.alt;
+  document.getElementById('lightbox').style.display = 'flex';
+}
+function closeLightbox() {
+  document.getElementById('lightbox').style.display = 'none';
+}
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeLightbox();
+});
+function filterMilestones(cat, btn) {
+  for (const b of document.querySelectorAll('.filter-bar .pill')) b.classList.remove('active');
+  if (btn) btn.classList.add('active');
+  for (const card of document.querySelectorAll('.milestone-card')) {
+    const cats = (card.getAttribute('data-cats') || '').split(/\s+/);
+    card.style.display = (cat === 'all' || cats.includes(cat)) ? 'block' : 'none';
+  }
+}
+function copyText(txt) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).catch(() => {});
+  }
+}
+</script>
+</body>
+</html>

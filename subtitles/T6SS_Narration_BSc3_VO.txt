@@ -1,0 +1,114 @@
+================================================================================
+T6SS MOVIE VOICE-OVER SCRIPT — 3RD-YEAR BACHELOR (BSc) EDITION
+================================================================================
+Target Audience : 3rd-year BSc Molecular Cell Biology / Biophysics students
+Runtime         : 04:16.7 (7,700 frames @ 30 fps) — Full variant (1..7700)
+Matched SRT     : T6SS_Narration_BSc3.srt (1:1 text parity)
+Word Count      : 390 words (Calm lecture-grade pace; ~53s total visual pauses)
+
+TTS PRONUNCIATION GUIDE
+--------------------------------------------------------------------------------
+- Vibrio cholerae  : VIB-ree-oh KOL-er-ee
+- Type VI          : Type Six
+- TssBC / TssB / C : T-S-S-B-C / T-S-S-B / T-S-S-C
+- TssJLM / TssM    : T-S-S-J-L-M / T-S-S-M
+- TssG / TssA      : T-S-S-G / T-S-S-A
+- Hcp              : H-C-P
+- ClpV             : clip-V
+- PSF              : P-S-F
+- TIRF             : turf
+- SIM              : sim
+- 2D-SIM / 3D-SIM  : two-D sim / three-D sim
+- TIRF-SIM         : turf-sim
+- moire            : mwah-RAY
+
+================================================================================
+ACT-BY-ACT TIME-CODED SCRIPT
+================================================================================
+
+[00:00 - 00:08] Act 1: Exterior & Cell Envelope
+Vibrio cholerae is a curved Gram-negative rod. Its envelope houses two trans-envelope nanomachines.
+[pause 0.9s]
+
+[00:08 - 00:15] Cutaway Reveal
+Sectioning exposes outer membrane, peptidoglycan, and inner membrane. A sheathed flagellum anchors one pole.
+[pause 0.7s]
+
+[00:15 - 00:26] Act 2: Polar Flagellar Motor
+Slowed thousands of times, sodium-driven stators rotate over a thousand cycles per second normally. Clockwise reversal buckles hooks in run-reverse-flick turns.
+[pause 0.9s]
+
+[00:26 - 00:36] Act 3A: Molecular Crowding & Diffusion
+Inside, ribosomes and subunits undergo constant Brownian diffusion. Cytosolic dimers roam in 3D; membrane proteins diffuse laterally.
+[pause 1.3s]
+
+[00:37 - 00:47] Act 3B: T6SS Contractile Cycle
+Type VI Secretion Systems execute continuous contractile cycles. Each system assembles, fires its spear, and recycles.
+[pause 1.4s]
+
+[00:48 - 01:02] Act 4: Stepwise Assembly
+First, a hydrolase clears a local peptidoglycan opening. The TssJLM complex bridges membranes, docking baseplate and spike. A TssA cap guides Hcp tube and TssBC sheath assembly.
+[pause 1.7s]
+
+[01:03 - 01:08] Act 5: Conformational Strain
+The extended helical sheath stores elastic firing strain.
+[pause 1.9s]
+
+[01:09 - 01:38] Act 6: Contraction & ClpV Disassembly
+Slowed thousands of times, contraction propagates from the baseplate.
+[pause 0.7s]
+Under a millisecond, compaction drives the needle outward.
+[pause 0.7s]
+Sheath shortening roughly halves its length, exposing TssC motifs.
+[pause 1.4s]
+ClpV hexamers recognize those sites and unfold the contracted sheath. ATP-driven remodeling returns soluble subunits to the pool. Baseplate and membrane complexes subsequently disassemble.
+[pause 1.1s]
+
+[01:39 - 02:04] Act 7 & Act 8: Live-Cell Fluorescence Calibration
+Next, we map this geometry into calibrated fluorescence.
+[pause 1.6s]
+Ambient structure fades, leaving five fluorescently tagged proteins.
+[pause 0.6s]
+Green TssB, red ClpV, orange TssG, magenta TssM, and cyan TssA match cellular abundances at equal photon yield. About 25,000 TssB copies outshine scarce baseplates and caps.
+[pause 1.0s]
+
+[02:04 - 02:21] Act 9 & Act 10A: Diffraction Limit & Depth-Cued 3D Model
+A 3D point-spread function introduces optical diffraction blur. Six panels isolate each channel cleanly.
+[pause 0.7s]
+Top left transitions to our depth-cued 3D model. Depth dimming anchors membrane orientation relative to glass.
+[pause 1.0s]
+
+[02:22 - 02:45] Act 10B & Act 10C: Camera Noise & Exposure Trade-offs
+Short camera snapshots introduce shot noise and motion blur. Abundant sheaths remain clear while scarce foci vanish.
+[pause 3.4s]
+Longer widefield exposures lift dim TssG and TssA spots, though diffusing species blur under persistent out-of-focus haze.
+[pause 2.8s]
+
+[02:47 - 03:00] Act 10D & Act 10E: TIRF Microscopy
+TIRF excitation decays roughly 100 nanometers above glass. Deep cellular haze disappears.
+[pause 0.8s]
+Longer acquisitions highlight stable bottom-anchored membrane assemblies.
+[pause 2.5s]
+
+[03:02 - 03:20] Act 11A & Act 11B: Spinning-Disk Confocal & 3D Deconvolution
+Spinning-disk confocal uses pinholes for mid-plane optical sectioning. Rejecting out-of-focus planes reveals a crisp TssM ring.
+[pause 1.0s]
+Iterative 3D deconvolution reassigns blurred photons, sharpening structure.
+[pause 4.9s]
+
+[03:22 - 03:45] Act 12A & Act 12B: Structured Illumination & 2D-SIM
+Structured illumination projects fine stripes across multiple phases, shifting fine sample frequencies into observable moire fringes.
+[pause 1.1s]
+2D-SIM reconstruction doubles lateral resolution near 100 nanometers, though rapid diffusion adds artifacts across compressed Z depths.
+[pause 5.2s]
+
+[03:47 - 04:01] Act 12C & Act 12D: 3D-SIM Depth Sectioning & Z-Stack
+3D-SIM adds axial sectioning cleanly through cell mid-plane.
+[pause 3.1s]
+Combining multi-slice stacks recovers full-cell 3D super-resolution, trading acquisition speed for depth.
+[pause 0.5s]
+
+[04:02 - 04:16] Act 13A & Act 13B: TIRF-SIM Finale
+Finally, TIRF-SIM pairs evanescent excitation with structured stripes, reaching sub-100-nanometer lateral resolution.
+[pause 0.8s]
+This bridges atomic structural models to quantitative cell imaging.
